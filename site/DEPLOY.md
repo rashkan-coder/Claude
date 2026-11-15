@@ -58,6 +58,12 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
 - `site/ifi/fiche/index.html` — page affichée après inscription : checklist IFI 2026 (6 erreurs
   fréquentes, 4 points avancés, 6 repères chiffrés) et section « Allez plus loin » (diagnostic
   stratégique offert de 45 minutes). Aucun endpoint `/api/*` dédié.
+- `site/immobilier-entrepreneurs/index.html` — landing page « Les stratégies immobilières des
+  entrepreneurs » (opt-in — même gabarit que ci-dessus, source `immobilier-entrepreneurs`)
+- `site/immobilier-entrepreneurs/fiche/index.html` — page affichée après inscription : 3 grands
+  principes (trésorerie de la société, levier bancaire, SCI), le piège de la résidence principale
+  (société, SCI, SCI à l'IS, exception), comparatif SCI à l'IS / à l'IR et section « Allez plus
+  loin » (diagnostic stratégique offert). Aucun endpoint `/api/*` dédié.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
   vous n'utilisez pas encore » : diagnostic interactif en six piliers (radar +
@@ -70,7 +76,7 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   (`node site/diagnostic/tests/engine.test.mjs`).
 - `site/favicon.svg`
 
-Les neuf landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/` et `/ifi/`) partagent le même Worker, la même KV
+Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/` et `/immobilier-entrepreneurs/`) partagent le même Worker, la même KV
 de leads et le même sous-domaine `guide.captain-invest.com` — pas de route ni de KV
 supplémentaire à créer pour chaque nouveau site. Si un sous-domaine dédié est préféré à terme
 (ex. `obo.captain-invest.com`), suivre la même méthode manuelle DNS + Route décrite à l'étape 3
@@ -118,6 +124,8 @@ ci-dessous.
    - Ouvrir `https://guide.captain-invest.com/indicateurs-dirigeant/` : idem, avec redirection
      vers `/indicateurs-dirigeant/fiche/`.
    - Ouvrir `https://guide.captain-invest.com/ifi/` : idem, avec redirection vers `/ifi/fiche/`.
+   - Ouvrir `https://guide.captain-invest.com/immobilier-entrepreneurs/` : idem, avec redirection
+     vers `/immobilier-entrepreneurs/fiche/`.
    - Ouvrir `https://guide.captain-invest.com/diagnostic/` : le diagnostic patrimonial
      doit s'afficher directement (pas d'opt-in), le questionnaire et la page de résultats
      doivent fonctionner sans erreur réseau (aucun téléchargement à tester : retiré).
