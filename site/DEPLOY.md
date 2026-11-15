@@ -62,7 +62,7 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   entrepreneurs » (opt-in — même gabarit que ci-dessus, source `immobilier-entrepreneurs`)
 - `site/immobilier-entrepreneurs/fiche/index.html` — page affichée après inscription : 3 grands
   principes (trésorerie de la société, levier bancaire, SCI), le piège de la résidence principale
-  (société, SCI, SCI à l'IS, exception), comparatif SCI à l'IS / à l'IR et section « Allez plus
+  (société, SCI, SCI à l'IS), comparatif SCI à l'IS / à l'IR et section « Allez plus
   loin » (diagnostic stratégique offert). Aucun endpoint `/api/*` dédié.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
