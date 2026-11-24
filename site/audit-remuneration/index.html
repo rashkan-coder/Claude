@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Audit automatisé de la rémunération du dirigeant : déposez votre grand livre et votre avis d'imposition, obtenez l'estimation annuelle des gains possibles en IS, IR et charges sociales. Calculs faits dans votre navigateur.">
+<meta name="theme-color" content="#411459">
+<link rel="icon" href="/favicon.svg">
+<title>Audit de rémunération du dirigeant · Captain Invest</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Captain Invest, accueil">Captain Invest</a>
+  <span class="edition">AUDIT · RÉMUNÉRATION DU DIRIGEANT</span>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="accueil">
+    <p class="eyebrow">Barèmes 2026 · Résultat en 3 minutes</p>
+    <h1>Combien votre rémunération vous coûte-t-elle <span class="hl">en&nbsp;trop</span>&nbsp;?</h1>
+    <p class="lead">Déposez votre dernier grand livre et votre dernier avis d'imposition. L'outil identifie les optimisations possibles et chiffre le gain annuel en impôt sur les sociétés, impôt sur le revenu et charges sociales.</p>
+    <div class="hero-actions">
+      <button class="button cta-glow" type="button" data-go="1">Lancer mon audit <span aria-hidden="true">→</span></button>
+      <button class="button secondary" type="button" data-demo>Voir un exemple</button>
+    </div>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>Vos fichiers ne quittent pas votre navigateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 minutes</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Sans compte ni email</li>
+    </ul>
+  </section>
+
+  <section class="levers-strip" aria-label="Ce que l'audit analyse">
+    <div class="strip-inner">
+      <div><b>Charges personnelles</b><span>Loyer, IK, frais, avantages en nature</span></div>
+      <div><b>Mix salaire / dividendes</b><span>Le point d'équilibre qui minimise vos prélèvements</span></div>
+      <div><b>Forme sociale</b><span>SAS, SARL/EURL à l'IS, entreprise à l'IR</span></div>
+      <div><b>Épargne salariale</b><span>Intéressement, abondement PEE et PERECO</span></div>
+      <div><b>Chômage du dirigeant</b><span>Date de fin de droits et déblocage du PERECO</span></div>
+    </div>
+  </section>
+
+  <section class="workspace" id="audit" hidden aria-live="polite">
+    <nav class="stepper" aria-label="Étapes de l'audit">
+      <ol>
+        <li data-step="1"><span class="dot">1</span><span class="lbl">Documents</span></li>
+        <li data-step="2"><span class="dot">2</span><span class="lbl">Votre situation</span></li>
+        <li data-step="3"><span class="dot">3</span><span class="lbl">Vérification</span></li>
+        <li data-step="4"><span class="dot">4</span><span class="lbl">Résultats</span></li>
+      </ol>
+    </nav>
+    <div class="ws-body">
+      <div class="panel" id="panel"></div>
+      <aside class="live" id="live" aria-label="Estimation en direct"></aside>
+    </div>
+  </section>
+
+  <section class="results" id="resultats" hidden></section>
+
+</main>
+
+<footer class="foot">
+  <p>Captain Invest · Outil d'estimation pédagogique : il ne constitue ni un conseil fiscal, juridique ou social personnalisé, ni un calcul de paie. Les montants sont des ordres de grandeur fondés sur les barèmes 2026 et des modèles simplifiés, à valider avec votre expert-comptable ou votre conseiller avant toute décision.</p>
+  <p><a href="/confidentialite/">Confidentialité</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

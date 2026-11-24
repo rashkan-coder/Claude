@@ -131,6 +131,17 @@ ci-dessous.
      doivent fonctionner sans erreur réseau (aucun téléchargement à tester : retiré).
    - Dashboard Cloudflare → *Storage & Databases* → *KV* → `captain-invest-guide-leads` → une entrée doit apparaître.
 
+## Audit de rémunération du dirigeant — `site/audit-remuneration/`
+Outil en accès libre (pas d'opt-in, aucun endpoint `/api/*`) : `https://guide.captain-invest.com/audit-remuneration/`
+(`#exemple` à la fin de l'URL ouvre directement un cas type).
+- Le dirigeant dépose son **grand livre** (FEC .txt, CSV ou Excel) et son **avis d'imposition** (PDF). Les fichiers
+  sont lus **dans le navigateur** (pdf.js et SheetJS chargés à la demande depuis cdnjs) : rien n'est envoyé au serveur.
+- Fichiers : `params.js` (tous les barèmes 2026, à mettre à jour chaque année — et seulement là), `fiscal.js`
+  (IR, IS, cotisations), `engine.js` (scénarios, optimisation, leviers), `parsers.js` (lecture des documents),
+  `app.js` (interface), `styles.css`, `exemple-grand-livre-FEC.txt` (fichier de test téléchargeable).
+- Tests : `node --test site/audit-remuneration/tests/engine.test.mjs`
+- Lien Calendly câblé en dur dans `app.js` (constante `CALENDLY`).
+
 ## Export des leads et des réponses aux diagnostics
 
 Trois endpoints (`GET /api/leads-export`, `GET /api/obo-diagnostic-export`,
