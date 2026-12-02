@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Audit flash de la rémunération du dirigeant : en 5 minutes, les dispositifs d'optimisation non activés et le gain récupérable chiffré. Calcul local, aucune donnée stockée.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#411459">
+<link rel="icon" href="/favicon.svg">
+<title>Audit flash dirigeant · Captain Invest</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Captain Invest</span>
+  <span class="edition">AUDIT FLASH · RÉMUNÉRATION DIRIGEANT</span>
+</header>
+
+<main>
+  <section class="hero no-print">
+    <p class="eyebrow">Outil cabinet · 5 minutes · paramètres <span data-annee></span></p>
+    <h1>Ce que votre société laisse sur la table</h1>
+    <p class="lead">Épargne salariale, retraite, mix salaire / dividendes&nbsp;: identifiez les dispositifs non activés et chiffrez le gain récupérable chaque année.</p>
+    <p class="promise">Calcul effectué dans le navigateur. Aucune donnée n’est envoyée ni conservée&nbsp;: fermer la page efface tout.</p>
+  </section>
+
+  <form id="audit-form" class="form no-print" novalidate>
+
+    <!-- 1. L'entreprise -->
+    <fieldset class="card">
+      <legend><span class="step">1</span> L’entreprise</legend>
+
+      <label class="field-label" for="client">Client / société <span class="opt">facultatif, pour le PDF</span></label>
+      <input class="text" id="client" name="client" type="text" autocomplete="off" placeholder="Ex. SAS Dupont Conseil">
+
+      <p class="field-label">Forme juridique et statut du dirigeant</p>
+      <div class="choices three" role="radiogroup">
+        <label class="choice"><input type="radio" name="forme" value="sas" checked><span><strong>SAS / SASU</strong><small>Président assimilé salarié · IS</small></span></label>
+        <label class="choice"><input type="radio" name="forme" value="sarl"><span><strong>SARL / EURL à l’IS</strong><small>Gérant majoritaire TNS</small></span></label>
+        <label class="choice"><input type="radio" name="forme" value="ei"><span><strong>EI / EURL à l’IR</strong><small>Entrepreneur TNS · IR</small></span></label>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label class="field-label" for="resultatFiscal">Résultat fiscal N-1</label>
+          <div class="money"><input id="resultatFiscal" name="resultatFiscal" inputmode="numeric" placeholder="120 000" required><span>€</span></div>
+          <p class="hint" id="hint-resultat">Après rémunération du dirigeant, avant IS.</p>
+        </div>
+        <div>
+          <label class="field-label" for="secteur">Secteur d’activité</label>
+          <select id="secteur" name="secteur">
+            <option value="">—</option>
+            <option>Conseil / services intellectuels</option>
+            <option>Santé / profession libérale</option>
+            <option>BTP / artisanat</option>
+            <option>Commerce / distribution</option>
+            <option>Industrie</option>
+            <option>Tech / numérique</option>
+            <option>Hôtellerie / restauration</option>
+            <option>Immobilier</option>
+            <option>Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="field-label">Salariés (hors dirigeant)</p>
+      <div class="chips" role="radiogroup">
+        <label class="chip"><input type="radio" name="effectif" value="0"><span>Aucun</span></label>
+        <label class="chip"><input type="radio" name="effectif" value="1-10" checked><span>1 à 10</span></label>
+        <label class="chip"><input type="radio" name="effectif" value="11-49"><span>11 à 49</span></label>
+        <label class="chip"><input type="radio" name="effectif" value="50-249"><span>50 à 249</span></label>
+        <label class="chip"><input type="radio" name="effectif" value="250+"><span>250 et +</span></label>
+      </div>
+
+      <div class="grid2">
+        <div id="bloc-masse">
+          <label class="field-label" for="masseSalariale">Masse salariale brute annuelle <span class="opt">hors dirigeant</span></label>
+          <div class="money"><input id="masseSalariale" name="masseSalariale" inputmode="numeric" placeholder="150 000"><span>€</span></div>
+          <p class="hint">Nécessaire pour chiffrer l’intéressement.</p>
+        </div>
+        <div>
+          <p class="field-label">Exercice analysé</p>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="exercice" value="en_cours" checked><span>En cours</span></label>
+            <label class="chip"><input type="radio" name="exercice" value="clos"><span>Clos</span></label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2. Le dirigeant -->
+    <fieldset class="card">
+      <legend><span class="step">2</span> Le dirigeant</legend>
+
+      <div class="grid2" id="bloc-remuneration">
+        <div>
+          <label class="field-label" for="remuneration" id="label-remuneration">Rémunération brute annuelle</label>
+          <div class="money"><input id="remuneration" name="remuneration" inputmode="numeric" placeholder="80 000"><span>€</span></div>
+          <p class="hint" id="hint-remuneration">Salaire brut versé au président sur l’année.</p>
+        </div>
+        <div>
+          <label class="field-label" for="dividendes">Dividendes perçus N-1</label>
+          <div class="money"><input id="dividendes" name="dividendes" inputmode="numeric" placeholder="0"><span>€</span></div>
+        </div>
+      </div>
+
+      <div id="bloc-capital">
+        <label class="field-label" for="capitalCCA">Capital + primes + comptes courants d’associé <span class="opt">facultatif</span></label>
+        <div class="money"><input id="capitalCCA" name="capitalCCA" inputmode="numeric" placeholder="10 000"><span>€</span></div>
+        <p class="hint">Les dividendes au-delà de 10 % de ce montant supportent les cotisations TNS.</p>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label class="field-label" for="parts">Parts fiscales du foyer</label>
+          <select id="parts" name="parts">
+            <option value="1">1 (célibataire)</option>
+            <option value="1.5">1,5</option>
+            <option value="2" selected>2 (couple)</option>
+            <option value="2.5">2,5</option>
+            <option value="3">3</option>
+            <option value="3.5">3,5</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="autresRevenus">Autres revenus imposables du foyer <span class="opt">conjoint…</span></label>
+          <div class="money"><input id="autresRevenus" name="autresRevenus" inputmode="numeric" placeholder="0"><span>€</span></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 3. Dispositifs -->
+    <fieldset class="card">
+      <legend><span class="step">3</span> Dispositifs déjà en place</legend>
+      <div class="dispositifs" id="dispositifs"></div>
+    </fieldset>
+
+    <p class="error" id="form-error" role="alert"></p>
+    <div class="submit-row">
+      <button class="button cta-glow" type="submit">Lancer l’audit <span aria-hidden="true">→</span></button>
+      <button class="link-button" type="reset">Tout effacer</button>
+    </div>
+  </form>
+
+  <section id="results" class="results" hidden aria-live="polite"></section>
+</main>
+
+<section class="legal">
+  <p><strong>Estimation indicative.</strong> Les montants reposent sur des taux moyens de cotisations, le barème 2026 et des hypothèses simplificatrices détaillées dans le diagnostic. Ils ne constituent ni un calcul de paie, ni un conseil en investissement ou en gestion de patrimoine personnalisé, lequel suppose une étude complète de la situation.</p>
+  <p class="legal-mentions">RKG INVEST — SASU au capital de 1&nbsp;000&nbsp;€ · 66 avenue des Champs-Élysées, 75008 Paris · RCS Paris 944 733 161 · Orias n°25007826 · Membre CNCEF PATRIMOINE (CIF/COA).</p>
+</section>
+<footer class="no-print">
+  <span>Captain Invest</span>
+  <span>Organiser, avant d’investir plus.</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

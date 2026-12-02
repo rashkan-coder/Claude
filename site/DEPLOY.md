@@ -74,6 +74,14 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   documentation complète de la grille de score et ses limites, et
   `site/diagnostic/tests/engine.test.mjs` pour les tests du moteur
   (`node site/diagnostic/tests/engine.test.mjs`).
+- `site/audit-flash/index.html` — outil « Audit flash rémunération dirigeant » pour les
+  cabinets d'expertise comptable (formulaire en 3 blocs → dispositifs actifs / non activés /
+  non évalués, gain annuel chiffré, 3 actions prioritaires, bloc mission Plan Cash Dirigeant,
+  export PDF via l'impression du navigateur). Calcul 100&nbsp;% navigateur, **aucune donnée
+  envoyée ni stockée**, page en `noindex`. Paramètres légaux annuels dans
+  `site/audit-flash/params.js` (seul fichier à mettre à jour chaque année) ; tests :
+  `node site/audit-flash/tests/engine.test.mjs`. Architecture du futur mode upload :
+  `docs/audit-flash-mode2.md` (hors `site/`, non publié).
 - `site/favicon.svg`
 
 Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/` et `/immobilier-entrepreneurs/`) partagent le même Worker, la même KV
