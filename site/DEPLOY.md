@@ -75,9 +75,9 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   `site/diagnostic/tests/engine.test.mjs` pour les tests du moteur
   (`node site/diagnostic/tests/engine.test.mjs`).
 - `site/audit-flash/index.html` — outil « Audit flash rémunération dirigeant » pour les
-  cabinets d'expertise comptable (formulaire en 3 blocs → dispositifs actifs / non activés /
-  non évalués, gain annuel chiffré, 3 actions prioritaires, bloc mission Plan Cash Dirigeant,
-  export PDF via l'impression du navigateur). Calcul 100&nbsp;% navigateur, **aucune donnée
+  cabinets d'expertise comptable (formulaire en 3 blocs → gain annuel total estimé, bloc
+  « Pour mettre en place vos optimisations » avec lien Calendly et WhatsApp, export PDF via
+  l'impression du navigateur). Le lien Calendly est la constante `CALENDLY_URL` de `app.js`. Calcul 100&nbsp;% navigateur, **aucune donnée
   envoyée ni stockée**, page en `noindex`. Paramètres légaux annuels dans
   `site/audit-flash/params.js` (seul fichier à mettre à jour chaque année) ; tests :
   `node site/audit-flash/tests/engine.test.mjs`. Architecture du futur mode upload :

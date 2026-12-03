@@ -106,55 +106,16 @@ function valider(raw) {
 }
 
 // --- Rendu ------------------------------------------------------------------
-const LIB_STATUT = { actif: 'En place', inactif: 'Non activé', inconnu: 'Non évalué' };
-const LIB_PRIO = { urgent: 'Urgent', recommande: 'Recommandé', optionnel: 'Optionnel' };
-
-function ligneHTML(l) {
-  let montant;
-  if (l.statut === 'actif') montant = `<b>✓</b><small>${LIB_STATUT.actif}</small>`;
-  else if (l.statut === 'inactif' && l.obligation) montant = '<b>!</b><small>Obligation</small>';
-  else if (l.statut === 'inactif') montant = `<b>+${fmt(l.gain)}</b><small>par an</small>`;
-  else montant = `<b>${l.potentiel ? `≤ ${fmt(l.potentiel)}` : '—'}</b><small>${LIB_STATUT.inconnu}</small>`;
-  const prio = l.priorite && l.statut === 'inactif' ? `<span class="tag ${l.priorite}">${LIB_PRIO[l.priorite]}</span>` : '';
-  const hors = l.statut === 'inactif' && !l.inclusTotal && !l.obligation ? '<span class="tag hors">Alternative, hors total</span>' : '';
-  return `
-  <div class="row ${l.statut}">
-    <span class="bar" aria-hidden="true"></span>
-    <div>
-      <span class="fam">${l.famille}</span>
-      <h3>${l.nom}${prio}${hors}</h3>
-      <p>${esc(l.detail)}</p>
-      <p class="regle">${esc(l.regle)}</p>
-    </div>
-    <div class="amount">${montant}</div>
-  </div>`;
-}
+// Lien de prise de RDV : remplacer par l'événement dédié « Audit flash » une fois créé dans Calendly.
+const CALENDLY_URL = 'https://calendly.com/rashan-kadioglu/diagnostic-strategique?back=1';
+const WHATSAPP_URL = `https://wa.me/33759676870?text=${encodeURIComponent('Bonjour Rashan, je viens de faire l’audit flash de ma rémunération de dirigeant et je souhaite mettre en place mes optimisations.')}`;
 
 function render(raw) {
   const r = auditer(raw);
   const s = r.saisie;
-  const lignes = [...r.lignes].sort((a, b) => {
-    const ordre = { inactif: 0, inconnu: 1, actif: 2 };
-    return ordre[a.statut] - ordre[b.statut] || b.gain - a.gain;
-  });
   const nbInactifs = r.lignes.filter((l) => l.statut === 'inactif').length;
   const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const formeLib = { sas: 'SAS / SASU — président assimilé salarié', sarl: 'SARL / EURL à l’IS — gérant majoritaire TNS', ei: 'EI / EURL à l’IR' }[s.forme];
-
-  const recos = r.recommandations.length
-    ? `<div class="recos">${r.recommandations.map((l, i) => `
-        <article class="reco">
-          <span class="n">Action ${i + 1}${l.priorite ? ` · ${LIB_PRIO[l.priorite]}` : ''}</span>
-          <h3>${l.nom}</h3>
-          <p class="g">${l.obligation ? 'Mise en conformité' : `+${fmt(l.gain)} / an`}</p>
-          <p>${esc(l.action || l.detail)}</p>
-        </article>`).join('')}</div>`
-    : '<p class="empty">Aucun levier chiffrable avec les données saisies. Les lignes grises indiquent ce qu’il faut compléter ou vérifier.</p>';
-
-  const roi = r.total > 0
-    ? `<p class="roi">Le gain estimé représente ${r.multipleMission.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} fois le coût de la mission dès la première année.</p>`
-    : '';
-  const sujet = encodeURIComponent(`Mission ${r.offre.nom}`);
 
   results.innerHTML = `
     <div class="print-head">
@@ -175,48 +136,17 @@ function render(raw) {
       </div>
     </section>
 
-    <section class="block">
-      <h2>Synthèse par dispositif</h2>
-      <p class="intro">Gain annuel estimé : économie de charges, d’IS ou d’IR par rapport au même net versé en salaire.</p>
-      <div class="legend">
-        <span><i style="background:var(--ok)"></i>En place</span>
-        <span><i style="background:var(--ko)"></i>Non activé, gain chiffré</span>
-        <span><i style="background:#b9b0bc"></i>Non évalué — donnée manquante ou à vérifier</span>
-      </div>
-      <div class="table">${lignes.map(ligneHTML).join('')}</div>
-    </section>
-
-    <section class="block">
-      <h2>Les 3 actions prioritaires</h2>
-      <p class="intro">Classées par impact annuel.</p>
-      ${recos}
-    </section>
-
-    <section class="cta">
-      <p class="eyebrow">Pour aller plus loin</p>
-      <h2>Mission ${r.offre.nom}</h2>
-      <p class="price">${fmt(r.offre.prixHT).replace('€', '€ HT')} · ${r.offre.delaiJours} jours</p>
-      <p>Un plan écrit et chiffré, prêt à signer&nbsp;: rémunération, épargne salariale, retraite, mis en place avec votre expert-comptable.</p>
-      ${roi}
-      <div class="actions">
-        <a class="button" href="https://calendly.com/rashan-kadioglu/diagnostic-strategique?back=1" target="_blank" rel="noopener">Planifier un échange <span aria-hidden="true">→</span></a>
-        <a class="button on-dark" href="mailto:rashan@captain-invest.com?subject=${sujet}">rashan@captain-invest.com</a>
-      </div>
-      <p class="contact-print">Contact : Rashan Kadioglu · rashan@captain-invest.com</p>
-    </section>
-
-    <section class="block">
-      <div class="hypotheses">
-        <strong>Hypothèses du calcul</strong>
-        <ul>
-          <li>Barème IR ${PARAMS.annee}, PASS ${fmt(PARAMS.pass)}, IS 15 % jusqu’à ${fmt(PARAMS.is.seuilReduit)} puis 25 %, PFU ${pct(PARAMS.pfu.ir + PARAMS.pfu.ps)}.</li>
-          <li>Cotisations moyennes : président de SAS ${pct(PARAMS.assimileSalarie.tauxPatronal)} patronales et ${pct(PARAMS.assimileSalarie.tauxSalarial)} salariales du brut ; TNS ${pct(PARAMS.tns.tauxCotisations)} de la rémunération nette. Les taux réels varient selon le niveau de revenu et la caisse.</li>
-          <li>Épargne salariale : sommes placées sur le plan (exonérées d’IR, bloquées), CSG/CRDS ${pct(PARAMS.csgCrdsEpargneSalariale)}, forfait social selon l’effectif. Le gain compare le coût du dispositif à celui d’une hausse de salaire laissant le même net après IR.</li>
-          <li>Intéressement : enveloppe ≤ 20 % de la masse salariale et ≤ 30 % du résultat, répartie au prorata des rémunérations ; la part des salariés n’est pas déduite du gain.</li>
-          <li>Mix salaire / dividendes : bénéfice mis en réserve inchangé, rémunération conservée ≥ 1 PASS. Statut social et mix sont deux alternatives : seul le plus élevé entre dans le total.</li>
-          <li>Compte courant et loyer du bureau : comparés à la même somme distribuée en dividendes. Taux d’intérêt maximal déductible ${pct(PARAMS.tauxInteretsCCA)} ; loyer de ${fmt(PARAMS.loyerDomicile.loyerAnnuelHypothese / 12)}/mois par défaut, en micro-foncier (prélèvements sociaux ${pct(PARAMS.loyerDomicile.psRevenusFonciers)}).</li>
-          <li>Les gains sont estimés dispositif par dispositif et ne s’additionnent pas exactement (effets croisés sur la TMI). Quotient familial non plafonné.</li>
-        </ul>
+    <section class="accompagnement">
+      <img src="/images/rashan-kadioglu.jpg" alt="Rashan Kadioglu, Captain Invest">
+      <div>
+        <p class="eyebrow">Rashan Kadioglu · Captain Invest</p>
+        <h2>Pour mettre en place vos optimisations</h2>
+        <p>Échangeons 45 minutes sur votre situation&nbsp;: les leviers à activer en priorité, dans quel ordre et avec votre expert-comptable.</p>
+        <div class="actions">
+          <a class="button" href="${CALENDLY_URL}" target="_blank" rel="noopener noreferrer">Planifier un rendez-vous <span aria-hidden="true">→</span></a>
+          <a class="button on-dark" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">WhatsApp · 07 59 67 68 70</a>
+        </div>
+        <p class="contact-print">Rendez-vous : calendly.com/rashan-kadioglu · WhatsApp : 07 59 67 68 70</p>
       </div>
     </section>
 
