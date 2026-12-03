@@ -240,3 +240,5 @@ footer span:first-child{font:700 20px Georgia,serif;color:var(--y)}
 .button.cta-glow:hover span{transform:translateX(4px)}
 @keyframes cta-pulse{0%,100%{box-shadow:0 0 0 0 #fbf21180,0 0 18px #fbf21173,0 0 42px #fbf21133}50%{box-shadow:0 0 0 7px #fbf21100,0 0 26px #fbf211b3,0 0 56px #fbf21159}}
 @media(prefers-reduced-motion:reduce){.button.cta-glow{animation:none}}
+
+.accompagnement .button.wa{background:transparent;color:#fff;border:1px solid #ffffff80;text-decoration:none}.accompagnement .button.wa:hover{background:#ffffff1a;box-shadow:none}

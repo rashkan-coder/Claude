@@ -597,14 +597,14 @@ function renderResults() {
       </div>
 
       <div class="accompagnement">
-        <img src="/images/rashan-kadioglu-transmission.jpg" alt="">
+        <img src="/images/rashan-kadioglu-buste.jpg" alt="Rashan Kadioglu, Captain Invest">
         <div>
           <p class="eyebrow">Envie d’aller plus loin&nbsp;?</p>
           <h2>Pour construire votre stratégie d’enrichissement</h2>
           <p>Vous avez déjà construit un beau patrimoine. Mais si vous sentez que vous stagnez et voulez passer à l’étape suivante, un patrimoine puissant se construit en actionnant tous les leviers à la fois&nbsp;: investissement financier, immobilier, effet de levier bancaire, optimisation fiscale globale, structuration professionnelle ou holding. Un diagnostic offert pour savoir où vous en êtes, et identifier les prochains leviers à actionner.</p>
           <div class="cta-row">
             <a class="button" href="https://calendly.com/rashan-kadioglu/diagnostic-strategique?back=1" target="_blank" rel="noopener noreferrer">Prendre RDV pour un diagnostic offert</a>
-            <a class="mail" href="mailto:rashan@captain-invest.com">Ou écrivez-moi directement</a>
+            <a class="button wa" href="https://wa.me/33759676870?text=Bonjour%20Rashan%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous%20sur%20ma%20situation." target="_blank" rel="noopener noreferrer">WhatsApp · 07 59 67 68 70</a>
           </div>
           <p class="disclosure">Vos réponses à ce diagnostic ne sont transmises automatiquement à personne&nbsp;; vous choisissez ce que vous partagez lors de l’échange.</p>
         </div>
