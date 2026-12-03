@@ -85,6 +85,20 @@ export const PARAMS = {
     tns: { taux: 0.10, plafondPASS: 8, tauxSupp: 0.15, plancherPASS: 0.10 },
   },
 
+  // --- Compte courant d'associé -------------------------------------------
+  // [VÉRIFIÉ] Taux maximal d'intérêts déductibles (art. 39-1-3° CGI) pour les
+  // exercices clos du 30/11 au 30/12/2026. Le taux des clôtures au 31/12/2026
+  // sera publié début 2027 : mettre à jour ici. Condition : capital entièrement libéré.
+  tauxInteretsCCA: 0.0445,
+  // Intérêts perçus par l'associé : PFU (mêmes taux que les dividendes ci-dessus).
+
+  // --- Loyer du bureau à domicile -------------------------------------------
+  loyerDomicile: {
+    loyerAnnuelHypothese: 3600, // [HYPOTHÈSE] 300 €/mois, à ajuster (surface, loyer de marché)
+    abattementMicroFoncier: 0.30, // [VÉRIFIÉ] micro-foncier (loyers bruts ≤ 15 000 €/an)
+    psRevenusFonciers: 0.172,     // [VÉRIFIÉ] revenus fonciers exclus de la hausse LFSS 2026
+  },
+
   // --- Arbitrage salaire / dividendes [HYPOTHÈSE] ---------------------------
   // Rémunération conservée au minimum : 1 PASS (brut pour un assimilé salarié,
   // net pour un TNS) = droits à la retraite de base acquis au maximum. Ajustable.

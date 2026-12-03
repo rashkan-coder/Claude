@@ -9,13 +9,15 @@
 import { PARAMS as DEFAULT_PARAMS } from './params.js';
 
 export const DISPOSITIFS = [
-  { id: 'pee', nom: 'PEE / PEI — abondement', famille: 'Épargne salariale' },
+  { id: 'pee', nom: 'Plan d’épargne entreprise — abondement', famille: 'Épargne salariale' },
   { id: 'pereco', nom: 'PERECO — abondement', famille: 'Épargne salariale' },
   { id: 'interessement', nom: 'Intéressement', famille: 'Épargne salariale' },
   { id: 'participation', nom: 'Participation', famille: 'Épargne salariale' },
   { id: 'per', nom: 'PER individuel (ex-Madelin)', famille: 'Retraite' },
   { id: 'statut', nom: 'Statut social : TNS ou assimilé salarié', famille: 'Rémunération' },
   { id: 'mix', nom: 'Mix salaire / dividendes', famille: 'Rémunération' },
+  { id: 'cca', nom: 'Rémunération du compte courant d’associé', famille: 'Rémunération' },
+  { id: 'domicile', nom: 'Loyer du bureau à domicile', famille: 'Rémunération' },
 ];
 
 // Tranches d'effectif proposées dans le formulaire → effectif retenu pour les seuils.
@@ -124,6 +126,9 @@ export function normaliserSaisie(raw) {
     parts: num(raw.parts) || 1,
     autresRevenus: num(raw.autresRevenus) ?? 0,
     dispositifs,
+    cca: ['non', 'oui', 'remunere'].includes(raw.cca) ? raw.cca : 'non',
+    ccaMontant: num(raw.ccaMontant),
+    domicile: ['non', 'sans_loyer', 'avec_loyer'].includes(raw.domicile) ? raw.domicile : 'non',
     secteur: raw.secteur || '',
     exercice: raw.exercice === 'clos' ? 'clos' : 'en_cours',
   };
@@ -241,7 +246,7 @@ function eligibiliteEpargneSalariale(s, P) {
 function evalAbondement(s, id, P) {
   const taux = id === 'pee' ? P.abondementPEE : P.abondementPERECO;
   const plafond = taux * P.pass;
-  const nom = id === 'pee' ? 'PEE / PEI' : 'PERECO';
+  const nom = id === 'pee' ? 'Plan d’épargne entreprise' : 'PERECO';
   const etat = s.dispositifs[id];
   const elig = eligibiliteEpargneSalariale(s, P);
   const calc = elig.ok ? gainEpargneSalariale(s, plafond, id, P) : null;
@@ -452,6 +457,66 @@ function evalMix(s, P) {
   };
 }
 
+/**
+ * Comparaison d'un flux versé par la société (intérêts, loyer), déductible de
+ * l'IS, avec la même somme laissée dans la société puis distribuée en dividendes.
+ */
+function versusDividendes(s, montant, P) {
+  const rf = Math.max(0, s.resultatFiscal ?? 0);
+  const isEvite = impotSocietes(rf, P) - impotSocietes(rf - montant, P);
+  return { isEvite, netDividende: netDividendes(montant - isEvite, s, P) };
+}
+
+function evalCCA(s, P) {
+  const taux = P.tauxInteretsCCA;
+  const tauxLib = `${(taux * 100).toFixed(2).replace('.', ',')} %`;
+  const base = {
+    id: 'cca',
+    regle: `Intérêts déductibles de l'IS jusqu'au taux maximal légal (${tauxLib}), si le capital est entièrement libéré. Imposés au PFU chez l'associé, sans cotisations sociales.`,
+  };
+  if (s.forme === 'ei' || s.cca === 'non') return { ...base, masquer: true };
+  if (s.cca === 'remunere') return { ...base, statut: 'actif', gain: 0, detail: `Compte courant déjà rémunéré : vérifier que le taux appliqué atteint ${tauxLib} sans le dépasser.` };
+  if (!s.ccaMontant || s.ccaMontant <= 0) return { ...base, statut: 'inconnu', gain: 0, detail: 'Montant du compte courant non renseigné.' };
+  if ((s.resultatFiscal ?? 0) <= 0) return { ...base, statut: 'inconnu', gain: 0, detail: 'Résultat nul ou négatif : les intérêts ne réduiraient pas d’IS cette année.' };
+  const interets = s.ccaMontant * taux;
+  const { isEvite, netDividende } = versusDividendes(s, interets, P);
+  const netInterets = interets * (1 - P.pfu.ir - P.pfu.ps);
+  const gain = Math.max(0, netInterets - netDividende);
+  return {
+    ...base,
+    statut: 'inactif',
+    gain: round(gain),
+    priorite: priorite(gain),
+    detail: `${fmt(interets)} d'intérêts par an (${fmt(s.ccaMontant)} × ${tauxLib}) : ${fmt(isEvite)} d'IS en moins pour la société et ${fmt(netInterets)} nets pour vous, contre ${fmt(netDividende)} si la même somme sortait en dividendes.`,
+    action: `Signer une convention de compte courant et le rémunérer à ${tauxLib} (≈ ${fmt(interets)} d'intérêts par an).`,
+  };
+}
+
+function evalDomicile(s, P) {
+  const c = P.loyerDomicile;
+  const loyer = c.loyerAnnuelHypothese;
+  const base = {
+    id: 'domicile',
+    regle: 'Loyer au prix du marché, bail écrit, pièce réservée à l’usage professionnel. Déductible de l’IS ; revenus fonciers chez vous (micro-foncier : abattement de 30 %).',
+  };
+  if (s.forme === 'ei' || s.domicile === 'non') return { ...base, masquer: true };
+  if (s.domicile === 'avec_loyer') return { ...base, statut: 'actif', gain: 0, detail: 'Loyer déjà facturé : vérifier bail, montant de marché et déclaration en revenus fonciers.' };
+  const baseIR = revenuImposableFoyer(s, P);
+  const imposable = loyer * (1 - c.abattementMicroFoncier);
+  const irLoyer = impotRevenu(baseIR + imposable, s.parts, P) - impotRevenu(baseIR, s.parts, P);
+  const netLoyer = loyer - irLoyer - imposable * c.psRevenusFonciers;
+  const { netDividende } = versusDividendes(s, loyer, P);
+  const gain = Math.max(0, netLoyer - netDividende);
+  return {
+    ...base,
+    statut: 'inactif',
+    gain: round(gain),
+    priorite: priorite(gain),
+    detail: `Sur une base de ${fmt(loyer / 12)}/mois (à ajuster) : ${fmt(netLoyer)} nets pour vous, contre ${fmt(netDividende)} en dividendes. Attention : la partie louée perd l’exonération de plus-value de la résidence principale.`,
+    action: `Établir un bail et facturer un loyer de marché pour le bureau (base ${fmt(loyer / 12)}/mois).`,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Audit complet
 // ---------------------------------------------------------------------------
@@ -466,7 +531,9 @@ export function auditer(raw, P = DEFAULT_PARAMS) {
     evalPER(s, P),
     evalStatut(s, P),
     evalMix(s, P),
-  ].map((l) => ({ ...DISPOSITIFS.find((d) => d.id === l.id), ...l }));
+    evalCCA(s, P),
+    evalDomicile(s, P),
+  ].filter((l) => !l.masquer).map((l) => ({ ...DISPOSITIFS.find((d) => d.id === l.id), ...l }));
 
   // Statut social et mix salaire/dividendes réorganisent la même enveloppe :
   // on ne retient que le plus élevé des deux dans le total (pas de double compte).

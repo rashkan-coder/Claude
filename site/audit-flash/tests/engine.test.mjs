@@ -125,5 +125,25 @@ test('3 recommandations max, leviers directs par gain décroissant, changement d
   assert.ok(!r.recommandations.map((l) => l.id).includes('statut')); // 3 leviers directs disponibles ici
 });
 
+test('compte courant : gain = intérêts au PFU − même somme en dividendes après IS', () => {
+  const r = auditer({ ...base, cca: 'oui', ccaMontant: '100000' });
+  const l = r.lignes.find((x) => x.id === 'cca');
+  const i = 100000 * PARAMS.tauxInteretsCCA;
+  const isEvite = i * 0.25; // résultat 120 k€ : tranche à 25 %
+  near(l.gain, i * 0.686 - (i - isEvite) * 0.686, 1);
+});
+test('compte courant / domicile : lignes masquées si « Non » ou EI, vertes si déjà en place', () => {
+  assert.ok(!auditer(base).lignes.some((x) => ['cca', 'domicile'].includes(x.id)));
+  const r = auditer({ ...base, cca: 'remunere', domicile: 'avec_loyer' });
+  assert.equal(r.lignes.find((x) => x.id === 'cca').statut, 'actif');
+  assert.equal(r.lignes.find((x) => x.id === 'domicile').statut, 'actif');
+  assert.ok(!auditer({ forme: 'ei', resultatFiscal: 50000, cca: 'oui', ccaMontant: '1000', domicile: 'sans_loyer' }).lignes.some((x) => ['cca', 'domicile'].includes(x.id)));
+});
+test('loyer à domicile : gain positif en SAS imposée à l’IS', () => {
+  const l = auditer({ ...base, domicile: 'sans_loyer' }).lignes.find((x) => x.id === 'domicile');
+  assert.equal(l.statut, 'inactif');
+  assert.ok(l.gain > 0 && l.gain < PARAMS.loyerDomicile.loyerAnnuelHypothese);
+});
+
 console.log(`\n${passed} ok, ${failed} échec(s)`);
 process.exit(failed ? 1 : 0);

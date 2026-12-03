@@ -68,6 +68,7 @@ input[type=radio]{accent-color:var(--p);width:17px;height:17px;flex-shrink:0;mar
 .disp-row:first-child{border-top:none}
 .disp-row strong{color:var(--p);font-size:15px;display:block}
 .disp-row small{color:var(--muted);font-size:12.5px;display:block;line-height:1.4}
+.disp-extra{grid-column:1 / -1;max-width:340px}
 .seg{display:inline-flex;border:1px solid #d9cedc;border-radius:var(--radius-sm);overflow:hidden}
 .seg label{cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}

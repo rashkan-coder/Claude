@@ -14,23 +14,31 @@ const pct = (x) => `${(x * 100).toLocaleString('fr-FR', { maximumFractionDigits:
 document.querySelectorAll('[data-annee]').forEach((el) => { el.textContent = PARAMS.annee; });
 
 // --- Dispositifs (oui / non / je ne sais pas) ------------------------------
-const pass = PARAMS.pass;
 const LISTE = [
-  ['pee', 'PEE / PEI', `Plan d’épargne entreprise, abondement jusqu’à ${fmt(PARAMS.abondementPEE * pass)}`],
-  ['pereco', 'PERECO / PER collectif', `Abondement jusqu’à ${fmt(PARAMS.abondementPERECO * pass)}`],
+  ['pee', 'Plan d’épargne entreprise', ''],
+  ['pereco', 'PERECO / PER collectif', ''],
   ['interessement', 'Intéressement', 'Accord ou décision unilatérale'],
   ['participation', 'Participation', 'Obligatoire dès 50 salariés'],
   ['per', 'PER individuel / contrat Madelin', 'Au nom du dirigeant'],
 ];
+const seg = (name, nom, options) => `
+    <div class="seg" role="radiogroup" aria-label="${nom}">
+      ${options.map(([v, lib, coche]) => `<label><input type="radio" name="${name}" value="${v}"${coche ? ' checked' : ''}><span>${lib}</span></label>`).join('')}
+    </div>`;
 $('#dispositifs').innerHTML = LISTE.map(([id, nom, aide]) => `
   <div class="disp-row">
-    <div><strong>${nom}</strong><small>${aide}</small></div>
-    <div class="seg" role="radiogroup" aria-label="${nom}">
-      <label><input type="radio" name="d-${id}" value="oui"><span>Oui</span></label>
-      <label><input type="radio" name="d-${id}" value="non"><span>Non</span></label>
-      <label><input type="radio" name="d-${id}" value="nsp" checked><span>Ne sait pas</span></label>
-    </div>
-  </div>`).join('');
+    <div><strong>${nom}</strong>${aide ? `<small>${aide}</small>` : ''}</div>
+    ${seg(`d-${id}`, nom, [['oui', 'Oui'], ['non', 'Non'], ['nsp', 'Ne sait pas', true]])}
+  </div>`).join('') + `
+  <div class="disp-row" data-societe>
+    <div><strong>Compte courant d’associé créditeur ?</strong></div>
+    ${seg('cca', 'Compte courant d’associé', [['non', 'Non', true], ['oui', 'Oui'], ['remunere', 'Oui, rémunéré']])}
+    <div class="money disp-extra" id="bloc-cca"><input id="ccaMontant" name="ccaMontant" inputmode="numeric" placeholder="Montant, ex. 50 000" aria-label="Montant du compte courant"><span>€</span></div>
+  </div>
+  <div class="disp-row" data-societe>
+    <div><strong>Vous travaillez en partie depuis chez vous ?</strong><small>Loyer facturé à la société ?</small></div>
+    ${seg('domicile', 'Bureau à domicile', [['non', 'Non', true], ['sans_loyer', 'Oui, sans loyer'], ['avec_loyer', 'Oui, avec loyer']])}
+  </div>`;
 
 // --- Champs dépendants de la forme juridique et de l'effectif ---------------
 function majChamps() {
@@ -39,6 +47,8 @@ function majChamps() {
   $('#bloc-remuneration').hidden = forme === 'ei';
   $('#bloc-capital').hidden = forme !== 'sarl';
   $('#bloc-masse').hidden = effectif === '0';
+  document.querySelectorAll('[data-societe]').forEach((el) => { el.hidden = forme === 'ei'; });
+  $('#bloc-cca').hidden = form.cca.value !== 'oui';
   $('#label-remuneration').textContent = forme === 'sas' ? 'Rémunération brute annuelle' : 'Rémunération annuelle (hors cotisations)';
   $('#hint-remuneration').textContent = forme === 'sas'
     ? 'Salaire brut versé au président sur l’année.'
@@ -76,6 +86,9 @@ function lireFormulaire() {
     autresRevenus: val('autresRevenus'),
     secteur: fd.get('secteur'),
     exercice: fd.get('exercice'),
+    cca: fd.get('cca'),
+    ccaMontant: val('ccaMontant'),
+    domicile: fd.get('domicile'),
     dispositifs,
   };
 }
@@ -83,7 +96,7 @@ function lireFormulaire() {
 function valider(raw) {
   const nombre = (v) => v === '' || Number.isFinite(Number(v.replace(',', '.')));
   if (raw.resultatFiscal === '') return 'Indiquez le résultat fiscal N-1.';
-  for (const k of ['resultatFiscal', 'remuneration', 'dividendes', 'capitalCCA', 'masseSalariale', 'autresRevenus']) {
+  for (const k of ['resultatFiscal', 'remuneration', 'dividendes', 'capitalCCA', 'masseSalariale', 'autresRevenus', 'ccaMontant']) {
     if (!nombre(raw[k])) return 'Un montant saisi n’est pas un nombre.';
   }
   if (raw.forme !== 'ei' && raw.remuneration === '' && raw.dividendes === '') {
@@ -201,6 +214,7 @@ function render(raw) {
           <li>Épargne salariale : sommes placées sur le plan (exonérées d’IR, bloquées), CSG/CRDS ${pct(PARAMS.csgCrdsEpargneSalariale)}, forfait social selon l’effectif. Le gain compare le coût du dispositif à celui d’une hausse de salaire laissant le même net après IR.</li>
           <li>Intéressement : enveloppe ≤ 20 % de la masse salariale et ≤ 30 % du résultat, répartie au prorata des rémunérations ; la part des salariés n’est pas déduite du gain.</li>
           <li>Mix salaire / dividendes : bénéfice mis en réserve inchangé, rémunération conservée ≥ 1 PASS. Statut social et mix sont deux alternatives : seul le plus élevé entre dans le total.</li>
+          <li>Compte courant et loyer du bureau : comparés à la même somme distribuée en dividendes. Taux d’intérêt maximal déductible ${pct(PARAMS.tauxInteretsCCA)} ; loyer de ${fmt(PARAMS.loyerDomicile.loyerAnnuelHypothese / 12)}/mois par défaut, en micro-foncier (prélèvements sociaux ${pct(PARAMS.loyerDomicile.psRevenusFonciers)}).</li>
           <li>Les gains sont estimés dispositif par dispositif et ne s’additionnent pas exactement (effets croisés sur la TMI). Quotient familial non plafonné.</li>
         </ul>
       </div>
