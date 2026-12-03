@@ -137,7 +137,7 @@ function render(raw) {
     </section>
 
     <section class="accompagnement">
-      <img src="/images/rashan-kadioglu-transmission.jpg" alt="Rashan Kadioglu, Captain Invest">
+      <img src="/images/rashan-kadioglu-buste.jpg" alt="Rashan Kadioglu, Captain Invest">
       <div>
         <p class="eyebrow">Rashan Kadioglu · Captain Invest</p>
         <h2>Pour mettre en place vos optimisations</h2>
