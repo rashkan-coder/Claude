@@ -82,9 +82,12 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   `site/audit-flash/params.js` (seul fichier à mettre à jour chaque année) ; tests :
   `node site/audit-flash/tests/engine.test.mjs`. Architecture du futur mode upload :
   `docs/audit-flash-mode2.md` (hors `site/`, non publié).
+- `site/cession-fonds-de-commerce/index.html` + `fiche/index.html` — lead magnet « Vendre son
+  fonds de commerce sans subir l’impôt » (art. 151 septies, 238 quindecies, 151 septies A).
+  Leads enregistrés avec `source: 'cession-fonds-de-commerce'`.
 - `site/favicon.svg`
 
-Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/` et `/immobilier-entrepreneurs/`) partagent le même Worker, la même KV
+Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/`, `/immobilier-entrepreneurs/` et `/cession-fonds-de-commerce/`) partagent le même Worker, la même KV
 de leads et le même sous-domaine `guide.captain-invest.com` — pas de route ni de KV
 supplémentaire à créer pour chaque nouveau site. Si un sous-domaine dédié est préféré à terme
 (ex. `obo.captain-invest.com`), suivre la même méthode manuelle DNS + Route décrite à l'étape 3
