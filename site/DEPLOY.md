@@ -83,7 +83,7 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   `node site/audit-flash/tests/engine.test.mjs`. Architecture du futur mode upload :
   `docs/audit-flash-mode2.md` (hors `site/`, non publié).
 - `site/cession-fonds-de-commerce/index.html` + `fiche/index.html` — lead magnet « Vendre son
-  fonds de commerce sans subir l’impôt » (art. 151 septies, 238 quindecies, 151 septies A).
+  fonds de commerce et en garder l’essentiel » (art. 151 septies, 238 quindecies, 151 septies A).
   Leads enregistrés avec `source: 'cession-fonds-de-commerce'`.
 - `site/favicon.svg`
 
