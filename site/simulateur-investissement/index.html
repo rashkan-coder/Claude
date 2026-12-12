@@ -96,7 +96,7 @@ function simulate(c0,vm,r,f,years){
   const n=Math.max(1,Math.round(years*12));
   const rm=Math.pow(1+r/100,1/12)-1, fm=1-Math.pow(1-f/100,1/12);
   let c=c0,cn=c0,verse=c0,frais=0;const pts=[{m:0,c,cn,v:verse}];
-  const step=n>240?12:(n>60?3:1);
+  const step=n>240?12:(n>120?3:1);
   for(let m=1;m<=n;m++){
     c+=vm;cn+=vm;verse+=vm;
     c*=1+rm;const fee=c*fm;frais+=fee;c-=fee;
@@ -109,19 +109,24 @@ function simulate(c0,vm,r,f,years){
 const svg=document.getElementById('svg'),tip=document.getElementById('tip');
 let W=760,H=340;const L=62,R=12,T=14,B=34;
 let last=null;
-function nice(max){if(max<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(max)));for(const k of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(k*p>=max)return k*p;return 10*p}
-function short(v){if(v>=1e6)return fmtN.format(Math.round(v/1e5)/10)+' M€';if(v>=1e3)return fmtN.format(Math.round(v/1e3))+' k€';return fmtN.format(Math.round(v))+' €'}
+function niceStep(raw){if(raw<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(raw)));for(const k of[1,2,2.5,5,10])if(k*p>=raw)return k*p;return 10*p}
+function lab(v,step){if(step>=1e5&&v>=1e6)return fmtN.format(v/1e6)+' M€';if(step>=100&&v>=1e4)return fmtN.format(v/1e3)+' k€';return new Intl.NumberFormat('fr-FR').format(Math.round(v))+' €'}
 
 function draw(s,showNoFee){
   W=Math.max(300,Math.round(svg.parentNode.clientWidth||760));H=Math.round(Math.min(340,Math.max(250,W*0.5)));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const pts=s.pts,n=s.n;const ymax=nice(Math.max(...pts.map(p=>Math.max(p.c,p.v,showNoFee?p.cn:0)))*1.05);
-  const x=m=>L+(W-L-R)*m/n,y=v=>T+(H-T-B)*(1-v/ymax);
+  const pts=s.pts,n=s.n;
+  // Échelle verticale ajustée aux données : l'axe ne part pas forcément de 0.
+  const vals=pts.flatMap(p=>showNoFee?[p.c,p.v,p.cn]:[p.c,p.v]);
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<1){hi+=1;lo=Math.max(0,lo-1)}
+  const step=niceStep((hi-lo)/4);let ymin=Math.max(0,Math.floor(lo/step)*step),ymax=Math.ceil(hi/step)*step;if(ymax===hi)ymax+=step*0;if(ymax-ymin<step)ymax=ymin+step;
+  const x=m=>L+(W-L-R)*m/n,y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
   let g='';
-  for(let i=0;i<=4;i++){const v=ymax*i/4,yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#eee6f1"/><text x="${L-8}" y="${+yy+4}" text-anchor="end" font-size="12" fill="#6b6270">${short(v)}</text>`}
-  const yrs=n/12,maxT=Math.max(3,Math.floor((W-L)/70)),stepY=[1,2,5,10,20].find(k=>yrs/k<=maxT)||20;
-  for(let a=0;a<=yrs+1e-9;a+=stepY){const xx=x(a*12).toFixed(1);g+=`<text x="${xx}" y="${H-10}" text-anchor="middle" font-size="12" fill="#6b6270">${fmtN.format(a)} an${a>1?'s':''}</text>`}
+  for(let v=ymin;v<=ymax+step/2;v+=step){const yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#eee6f1"/><text x="${L-8}" y="${+yy+4}" text-anchor="end" font-size="12" fill="#6b6270">${lab(v,step)}</text>`}
+  const maxT=Math.max(3,Math.floor((W-L)/70));
+  const mStep=[1,2,3,6,12,24,60,120,240].find(k=>n/k<=maxT)||240;
+  for(let m=0;m<=n;m+=mStep){const xx=x(m).toFixed(1),a=m/12;const t=n<=24&&m%12?`${m} mois`:`${fmtN.format(a)} an${a>1?'s':''}`;g+=`<text x="${xx}" y="${H-10}" text-anchor="middle" font-size="12" fill="#6b6270">${t}</text>`}
   const line=k=>pts.map((p,i)=>(i?'L':'M')+x(p.m).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
-  const area=k=>line(k)+`L${x(n).toFixed(1)} ${y(0)}L${L} ${y(0)}Z`;
+  const area=k=>line(k)+`L${x(n).toFixed(1)} ${y(ymin)}L${L} ${y(ymin)}Z`;
   g+=`<path d="${area('c')}" fill="#6a218d22"/><path d="${area('v')}" fill="#d9c6e2"/>`;
   if(showNoFee)g+=`<path d="${line('cn')}" fill="none" stroke="#c9a800" stroke-width="2" stroke-dasharray="6 5"/>`;
   g+=`<path d="${line('c')}" fill="none" stroke="#6a218d" stroke-width="3"/><line id="cur" y1="${T}" y2="${H-B}" stroke="#411459" stroke-width="1" opacity="0"/><circle id="dot" r="5" fill="#fbf211" stroke="#411459" stroke-width="2" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
@@ -148,7 +153,7 @@ ranges.forEach(rg=>rg.addEventListener('input',()=>{const i=rg.dataset.for,v=+rg
 
 function hover(ev){if(!last)return;const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const {s,x,y,showNoFee}=last;let best=s.pts[0],bd=1e9;for(const p of s.pts){const d=Math.abs(x(p.m)-px);if(d<bd){bd=d;best=p}}
   const cx=x(best.m),cy=y(best.c);const cur=svg.querySelector('#cur'),dot=svg.querySelector('#dot');cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);cur.setAttribute('opacity',.4);dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);dot.setAttribute('opacity',1);
-  const a=best.m/12;tip.innerHTML=`${fmtN.format(Math.round(a*10)/10)} an${a>1?'s':''}<br>Capital&nbsp;: <b>${fmtE.format(best.c)}</b><br>Versé&nbsp;: ${fmtE.format(best.v)}${showNoFee?`<br>Sans frais&nbsp;: ${fmtE.format(best.cn)}`:''}`;
+  const a=best.m/12;tip.innerHTML=`${best.m<12?best.m+' mois':fmtN.format(Math.round(a*10)/10)+' an'+(a>1?'s':'')}<br>Capital&nbsp;: <b>${fmtE.format(best.c)}</b><br>Versé&nbsp;: ${fmtE.format(best.v)}${showNoFee?`<br>Sans frais&nbsp;: ${fmtE.format(best.cn)}`:''}`;
   tip.style.left=clamp(cx*r.width/W,70,r.width-70)+'px';tip.style.top=(cy*r.height/H)+'px';tip.style.opacity=1}
 svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hover);
 svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;svg.querySelector('#cur')?.setAttribute('opacity',0);svg.querySelector('#dot')?.setAttribute('opacity',0)});
