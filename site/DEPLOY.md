@@ -85,6 +85,9 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
 - `site/cession-fonds-de-commerce/index.html` + `fiche/index.html` — lead magnet « Vendre son
   fonds de commerce efficacement » (art. 151 septies, 238 quindecies, 151 septies A).
   Leads enregistrés avec `source: 'cession-fonds-de-commerce'`.
+- `site/simulateur-investissement/index.html` — simulateur d’investissement (capital de départ,
+  versement mensuel, rendement, frais annuels en %, durée) : total versé, gains, capital final,
+  coût des frais et courbe SVG. Calcul 100&nbsp;% navigateur, aucune donnée envoyée.
 - `site/favicon.svg`
 
 Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/`, `/immobilier-entrepreneurs/` et `/cession-fonds-de-commerce/`) partagent le même Worker, la même KV

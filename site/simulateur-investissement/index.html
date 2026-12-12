@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Simulez l’évolution de votre capital : versement initial, versements mensuels, rendement annuel, frais annuels et durée. Résultat instantané et courbe d’évolution."><meta name="theme-color" content="#411459"><link rel="icon" href="/favicon.svg"><title>Simulateur d’investissement · Captain Invest</title><style>
+:root{--p:#411459;--p2:#6a218d;--y:#fbf211;--ink:#2b1636;--muted:#6b6270;--line:#e7e0ec;--soft:#f7f2f9}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}a{color:var(--p2);text-underline-offset:3px}
+header{min-height:72px;padding:16px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--p);color:#fff}
+.brand{font:700 26px Georgia,serif;color:var(--y);text-decoration:none;white-space:nowrap}.edition{font-size:12px;font-weight:700;letter-spacing:.12em;color:#e2d3e6;text-align:right}
+.intro{padding:36px max(24px,calc((100vw - 1160px)/2)) 120px;background:linear-gradient(160deg,var(--p),var(--p2));color:#fff}
+.eyebrow{margin:0 0 14px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800;color:var(--y)}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--p)}
+h1{font-size:clamp(36px,4.4vw,56px);line-height:1.05;color:#fff}h1 em{font-weight:400;color:var(--y)}
+.intro p:not(.eyebrow){max-width:700px;font-size:17px;color:#f1e6f4;margin:18px 0 0}
+.workspace{width:min(1160px,calc(100% - 48px));margin:-84px auto 0;display:grid;grid-template-columns:330px minmax(0,1fr);background:#fff;border:1px solid #e3d7e5;box-shadow:0 20px 60px #43134e18}
+form{padding:30px;background:var(--soft);border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
+form h2{font-size:24px}
+.field label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--p);margin-bottom:6px}
+.field label small{font-weight:400;color:var(--muted)}
+.input{display:flex;align-items:center;background:#fff;border:1px solid #d9cde0;border-radius:8px;overflow:hidden}
+.input:focus-within{border-color:var(--p2);box-shadow:0 0 0 3px #6a218d22}
+.input input{flex:1;min-width:0;border:0;padding:11px 12px;font:600 17px Arial,sans-serif;color:var(--ink);background:transparent;outline:none}
+.input span{padding:0 12px;color:var(--muted);font-size:14px}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--p2)}
+.results{padding:30px 34px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{padding:16px 18px;border:1px solid var(--line);border-top:4px solid var(--p2)}
+.kpi small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi strong{display:block;font:700 clamp(22px,2.4vw,30px) Georgia,serif;color:var(--p);margin-top:6px;white-space:nowrap}
+.kpi.total{background:var(--p);border-top-color:var(--y)}.kpi.total small{color:#e2d3e6}.kpi.total strong{color:var(--y)}
+.fees{margin:16px 0 0;padding:12px 16px;background:#fffbd6;border-left:4px solid var(--y);font-size:14px}
+.fees b{color:var(--p)}
+.chart{margin-top:22px;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.tip{position:absolute;pointer-events:none;background:var(--p);color:#fff;font-size:13px;line-height:1.45;padding:9px 12px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 20px #0003;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.tip b{color:var(--y)}
+.hyp{font-size:12.5px;color:var(--muted);margin:18px 0 0;line-height:1.6}
+.accompagnement{width:min(1160px,calc(100% - 48px));margin:36px auto 0;padding:44px;background:var(--p);color:#fff;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:center;box-shadow:0 20px 50px #00000030;border-bottom:4px solid var(--y)}
+.accompagnement img{width:200px;height:200px;border-radius:999px;object-fit:cover;border:4px solid #ffffff40}
+.accompagnement h2{color:#fff;font-size:30px}.accompagnement p:not(.eyebrow){color:#eee0f0;max-width:640px;margin:14px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--y);color:var(--p);font-weight:800;text-decoration:none;border:0;border-radius:2px}
+.button:hover{box-shadow:0 8px 22px #fbf21155}
+.button.wa{background:transparent;color:#fff;border:1px solid #ffffff80}.button.wa:hover{background:#ffffff1a;box-shadow:none}
+.legal{width:min(1160px,calc(100% - 48px));margin:30px auto 0;font-size:12.5px;color:var(--muted);text-align:center}
+.legal-mentions{padding:14px max(24px,calc((100vw - 1160px)/2));margin:24px 0 0;font-size:.7rem;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+footer{padding:26px max(24px,calc((100vw - 1160px)/2));background:#2a0b3a;color:#cdb9d4;display:flex;justify-content:space-between;gap:20px;font-size:13px}footer b{font:700 20px Georgia,serif;color:var(--y)}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}form{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr}form h2{grid-column:1/-1}.accompagnement{grid-template-columns:1fr;padding:32px}.accompagnement img{width:180px;height:180px}}
+@media(max-width:600px){header{padding:16px}.brand{font-size:22px}.edition{font-size:10px;max-width:120px}.intro{padding:28px 16px 100px}.workspace,.accompagnement,.legal{width:calc(100% - 32px)}form{padding:20px 16px;grid-template-columns:1fr}.results{padding:20px 16px}.kpis{grid-template-columns:1fr;gap:10px}.kpi{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.kpi strong{margin:0;font-size:22px}.accompagnement{padding:26px 18px}.accompagnement h2{font-size:25px}.button{width:100%}.legal-mentions{padding:12px 16px}footer{display:block;padding:22px 16px}footer span{display:block;margin-top:6px}}
+</style></head>
+<body><header><a class="brand" href="/" aria-label="Captain Invest, accueil">Captain Invest</a><span class="edition">SIMULATEUR · INVESTISSEMENT</span></header>
+<main>
+<section class="intro"><p class="eyebrow">LE TEMPS EST VOTRE MEILLEUR ALLIÉ</p><h1>Simulez la croissance<br><em>de votre capital.</em></h1><p>Versement initial, effort d’épargne mensuel, rendement, frais et durée&nbsp;: visualisez ce que votre capital peut devenir, et ce que les frais vous coûtent réellement.</p></section>
+
+<section class="workspace" aria-label="Simulateur d’investissement">
+<form id="f" novalidate onsubmit="return false">
+<h2>Vos paramètres</h2>
+<div class="field"><label for="c0">Capital de départ</label><div class="input"><input id="c0" inputmode="decimal" value="10 000"><span>€</span></div><input type="range" data-for="c0" min="0" max="500000" step="1000" aria-label="Capital de départ"></div>
+<div class="field"><label for="vm">Investissement mensuel</label><div class="input"><input id="vm" inputmode="decimal" value="300"><span>€/mois</span></div><input type="range" data-for="vm" min="0" max="5000" step="50" aria-label="Investissement mensuel"></div>
+<div class="field"><label for="r">Taux de rendement annuel <small>avant frais</small></label><div class="input"><input id="r" inputmode="decimal" value="5"><span>%/an</span></div><input type="range" data-for="r" min="0" max="15" step="0.1" aria-label="Taux de rendement annuel"></div>
+<div class="field"><label for="fr">Frais annuels <small>ex. gestion d’assurance-vie</small></label><div class="input"><input id="fr" inputmode="decimal" value="0,85"><span>%/an</span></div><input type="range" data-for="fr" min="0" max="4" step="0.05" aria-label="Frais annuels"></div>
+<div class="field"><label for="d">Durée</label><div class="input"><input id="d" inputmode="decimal" value="15"><span>ans</span></div><input type="range" data-for="d" min="0.5" max="50" step="0.5" aria-label="Durée"></div>
+</form>
+
+<div class="results" aria-live="polite">
+<div class="kpis">
+<div class="kpi"><small>Montant total versé</small><strong id="kVerse">–</strong></div>
+<div class="kpi"><small>Gains</small><strong id="kGain">–</strong></div>
+<div class="kpi total"><small>Capital final</small><strong id="kFinal">–</strong></div>
+</div>
+<p class="fees" id="fees"></p>
+<div class="chart"><svg id="svg" viewBox="0 0 760 340" role="img" aria-label="Courbe d’évolution du capital"></svg><div class="tip" id="tip"></div>
+<div class="legend"><span><i style="background:#6a218d"></i>Capital (après frais)</span><span><i style="background:#d9c6e2"></i>Montant versé</span><span id="lgNoFee"><i style="background:none;border-top:2px dashed #c9a800;height:0;width:16px"></i>Capital sans frais</span></div></div>
+<p class="hyp">Hypothèses&nbsp;: rendement annuel constant, capitalisé chaque mois&nbsp;; frais annuels prélevés chaque mois au prorata sur le capital&nbsp;; versements mensuels en début de mois&nbsp;; durée arrondie au mois. Montants avant fiscalité et prélèvements sociaux. Le rendement d’un placement n’est pas garanti et le capital investi en unités de compte peut baisser.</p>
+</div>
+</section>
+
+<section class="accompagnement"><img src="/images/rashan-kadioglu-buste.jpg" alt="Rashan Kadioglu, Captain Invest"><div><p class="eyebrow">POUR ALLER PLUS LOIN</p><h2>Pour construire votre stratégie d’investissement</h2><p>Choix des enveloppes, niveau de frais, allocation et fiscalité&nbsp;: quelques décisions bien prises changent le résultat final. Je vous propose un diagnostic stratégique offert pour faire le point sur votre situation.</p><div class="cta-row"><a class="button" href="https://calendly.com/rashan-kadioglu/diagnostic-strategique?back=1" target="_blank" rel="noopener noreferrer">Réserver mon diagnostic offert</a><a class="button wa" href="https://wa.me/33759676870?text=Bonjour%20Rashan%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous%20sur%20ma%20situation." target="_blank" rel="noopener noreferrer">WhatsApp · 07 59 67 68 70</a></div></div></section>
+
+<p class="legal">Simulation pédagogique et non contractuelle. Elle ne constitue ni un conseil en investissement personnalisé, ni une promesse de rendement. Les performances passées ne préjugent pas des performances futures.</p>
+</main>
+<p class="legal-mentions">Captain Invest est la marque de RKG INVEST — EURL au capital de 1&nbsp;000&nbsp;€ · 66 avenue des Champs-Élysées, 75008 Paris · RCS Paris 944 733 161 · Orias n°25007826 · Membre CNCEF PATRIMOINE (CIF/COA).</p>
+<footer><b>Captain Invest</b><span>Le temps et les frais font la différence.</span></footer>
+
+<script>
+(function(){
+const ids=['c0','vm','r','fr','d'];
+const el=Object.fromEntries(ids.map(i=>[i,document.getElementById(i)]));
+const ranges=[...document.querySelectorAll('input[type=range]')];
+const fmtE=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const fmtN=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const num=s=>{const v=parseFloat(String(s).replace(/\s| | /g,'').replace(',','.'));return isFinite(v)?v:0};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+// Simulation mensuelle. Renvoie points annuels (et fin de période) + totaux.
+function simulate(c0,vm,r,f,years){
+  const n=Math.max(1,Math.round(years*12));
+  const rm=Math.pow(1+r/100,1/12)-1, fm=1-Math.pow(1-f/100,1/12);
+  let c=c0,cn=c0,verse=c0,frais=0;const pts=[{m:0,c,cn,v:verse}];
+  const step=n>240?12:(n>60?3:1);
+  for(let m=1;m<=n;m++){
+    c+=vm;cn+=vm;verse+=vm;
+    c*=1+rm;const fee=c*fm;frais+=fee;c-=fee;
+    cn*=1+rm;
+    if(m%step===0||m===n)pts.push({m,c,cn,v:verse});
+  }
+  return {n,final:c,noFee:cn,verse,frais,pts};
+}
+
+const svg=document.getElementById('svg'),tip=document.getElementById('tip');
+let W=760,H=340;const L=62,R=12,T=14,B=34;
+let last=null;
+function nice(max){if(max<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(max)));for(const k of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(k*p>=max)return k*p;return 10*p}
+function short(v){if(v>=1e6)return fmtN.format(Math.round(v/1e5)/10)+' M€';if(v>=1e3)return fmtN.format(Math.round(v/1e3))+' k€';return fmtN.format(Math.round(v))+' €'}
+
+function draw(s,showNoFee){
+  W=Math.max(300,Math.round(svg.parentNode.clientWidth||760));H=Math.round(Math.min(340,Math.max(250,W*0.5)));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pts=s.pts,n=s.n;const ymax=nice(Math.max(...pts.map(p=>Math.max(p.c,p.v,showNoFee?p.cn:0)))*1.05);
+  const x=m=>L+(W-L-R)*m/n,y=v=>T+(H-T-B)*(1-v/ymax);
+  let g='';
+  for(let i=0;i<=4;i++){const v=ymax*i/4,yy=y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#eee6f1"/><text x="${L-8}" y="${+yy+4}" text-anchor="end" font-size="12" fill="#6b6270">${short(v)}</text>`}
+  const yrs=n/12,maxT=Math.max(3,Math.floor((W-L)/70)),stepY=[1,2,5,10,20].find(k=>yrs/k<=maxT)||20;
+  for(let a=0;a<=yrs+1e-9;a+=stepY){const xx=x(a*12).toFixed(1);g+=`<text x="${xx}" y="${H-10}" text-anchor="middle" font-size="12" fill="#6b6270">${fmtN.format(a)} an${a>1?'s':''}</text>`}
+  const line=k=>pts.map((p,i)=>(i?'L':'M')+x(p.m).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
+  const area=k=>line(k)+`L${x(n).toFixed(1)} ${y(0)}L${L} ${y(0)}Z`;
+  g+=`<path d="${area('c')}" fill="#6a218d22"/><path d="${area('v')}" fill="#d9c6e2"/>`;
+  if(showNoFee)g+=`<path d="${line('cn')}" fill="none" stroke="#c9a800" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=`<path d="${line('c')}" fill="none" stroke="#6a218d" stroke-width="3"/><line id="cur" y1="${T}" y2="${H-B}" stroke="#411459" stroke-width="1" opacity="0"/><circle id="dot" r="5" fill="#fbf211" stroke="#411459" stroke-width="2" opacity="0"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML=g;last={s,x,y,showNoFee};
+}
+
+function update(){
+  const c0=clamp(num(el.c0.value),0,1e9),vm=clamp(num(el.vm.value),0,1e7),r=clamp(num(el.r.value),-50,100),f=clamp(num(el.fr.value),0,20),d=clamp(num(el.d.value),1/12,80);
+  const s=simulate(c0,vm,r,f,d);
+  document.getElementById('kVerse').textContent=fmtE.format(s.verse);
+  const gain=s.final-s.verse;document.getElementById('kGain').textContent=(gain>=0?'+':'')+fmtE.format(gain);
+  document.getElementById('kFinal').textContent=fmtE.format(s.final);
+  const feesEl=document.getElementById('fees');
+  if(f>0){feesEl.hidden=false;feesEl.innerHTML=`Frais prélevés sur la période&nbsp;: <b>${fmtE.format(s.frais)}</b>. Sans frais, votre capital atteindrait <b>${fmtE.format(s.noFee)}</b>&nbsp;: les frais vous coûtent <b>${fmtE.format(s.noFee-s.final)}</b> au total, rendement perdu compris.`}else feesEl.hidden=true;
+  document.getElementById('lgNoFee').style.display=f>0?'':'none';
+  ranges.forEach(rg=>{const v=num(el[rg.dataset.for].value);if(document.activeElement!==rg)rg.value=v});
+  draw(s,f>0);
+}
+
+let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
+ids.forEach(i=>el[i].addEventListener('input',schedule));
+ids.forEach(i=>el[i].addEventListener('blur',()=>{const v=num(el[i].value);el[i].value=(i==='c0'||i==='vm')?new Intl.NumberFormat('fr-FR').format(v):fmtN.format(v)}));
+ranges.forEach(rg=>rg.addEventListener('input',()=>{const i=rg.dataset.for,v=+rg.value;el[i].value=(i==='c0'||i==='vm')?new Intl.NumberFormat('fr-FR').format(v):fmtN.format(v);schedule()}));
+
+function hover(ev){if(!last)return;const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const {s,x,y,showNoFee}=last;let best=s.pts[0],bd=1e9;for(const p of s.pts){const d=Math.abs(x(p.m)-px);if(d<bd){bd=d;best=p}}
+  const cx=x(best.m),cy=y(best.c);const cur=svg.querySelector('#cur'),dot=svg.querySelector('#dot');cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);cur.setAttribute('opacity',.4);dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);dot.setAttribute('opacity',1);
+  const a=best.m/12;tip.innerHTML=`${fmtN.format(Math.round(a*10)/10)} an${a>1?'s':''}<br>Capital&nbsp;: <b>${fmtE.format(best.c)}</b><br>Versé&nbsp;: ${fmtE.format(best.v)}${showNoFee?`<br>Sans frais&nbsp;: ${fmtE.format(best.cn)}`:''}`;
+  tip.style.left=clamp(cx*r.width/W,70,r.width-70)+'px';tip.style.top=(cy*r.height/H)+'px';tip.style.opacity=1}
+svg.addEventListener('pointermove',hover);svg.addEventListener('pointerdown',hover);
+svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;svg.querySelector('#cur')?.setAttribute('opacity',0);svg.querySelector('#dot')?.setAttribute('opacity',0)});
+let rw=0;addEventListener('resize',()=>{const w=svg.parentNode.clientWidth;if(w!==rw){rw=w;schedule()}});
+update();
+if(typeof window!=='undefined')window.__simulate=simulate;
+})();
+</script>
+</body></html>
