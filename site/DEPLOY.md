@@ -64,6 +64,9 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   principes (trésorerie de la société, levier bancaire, SCI), le piège de la résidence principale
   (société, SCI, SCI à l'IS), comparatif SCI à l'IS / à l'IR et section « Allez plus
   loin » (diagnostic stratégique offert). Aucun endpoint `/api/*` dédié.
+- `site/structurations-immobilieres/index.html` — guide « L’immobilier de l’entrepreneur », en
+  accès direct (pas d’opt-in) : trois structurations, fiscalité des locations, sortie chiffrée,
+  réservation Calendly et WhatsApp. Plafonds LMNP 2027 à revoir à la promulgation de la loi.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
   vous n'utilisez pas encore » : diagnostic interactif en six piliers (radar +
