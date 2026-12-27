@@ -67,6 +67,10 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
 - `site/structurations-immobilieres/index.html` — guide « L’immobilier de l’entrepreneur », en
   accès direct (pas d’opt-in) : trois structurations, fiscalité des locations, sortie chiffrée,
   réservation Calendly et WhatsApp. Plafonds LMNP 2027 à revoir à la promulgation de la loi.
+- `site/nom-propre-ou-sci/index.html` — guide « Nom propre ou SCI : gardez plus de vos loyers »
+  (immobilier du particulier), en accès direct (pas d’opt-in) : location nue, LMNP, LMP, SCI à
+  l’IR et à l’IS, comparatif chiffré par tranche, orientation en 3 questions, Calendly et
+  WhatsApp. Plafonds LMNP 2027 à revoir à la promulgation de la loi.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
   vous n'utilisez pas encore » : diagnostic interactif en six piliers (radar +
