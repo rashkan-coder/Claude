@@ -71,6 +71,10 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   particulier », en accès direct (pas d’opt-in) : location nue, LMNP, LMP, bail mobilité, meublé
   de tourisme classé et non classé, SCI à l’IR et à l’IS, comparatif chiffré par tranche, orientation en 3 questions, Calendly et
   WhatsApp. Plafonds LMNP 2027 à revoir à la promulgation de la loi.
+- `site/documents-entrepreneur/index.html` + `fiche/index.html` — guide « Sans vous, qui décide ? »
+  (reel « DOC ») : mandat de protection future, mandat à effet posthume, testament, dossier de
+  continuité et sa checklist. Page d’inscription puis guide. Leads enregistrés avec
+  `source: 'documents-entrepreneur'`. Les coches de la checklist restent dans le navigateur.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
   vous n'utilisez pas encore » : diagnostic interactif en six piliers (radar +
