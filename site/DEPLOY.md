@@ -75,6 +75,10 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
   (reel « DOC ») : mandat de protection future, mandat à effet posthume, testament, dossier de
   continuité et sa checklist. Page d’inscription puis guide. Leads enregistrés avec
   `source: 'documents-entrepreneur'`. Les coches de la checklist restent dans le navigateur.
+- `site/sortie-tresorerie/index.html` — guide « Par où sortir votre trésorerie ? », en accès direct
+  (pas d’opt-in) : montant disponible, plan de sortie chiffré, 7 voies comparées, calendrier,
+  Calendly et WhatsApp. Calcul 100&nbsp;% navigateur, aucune donnée envoyée. Taux en tête du
+  script (`PFU`, `MERE`, `TNS`, `SEUIL`). Pied de page à revoir à la promulgation des lois 2027.
 - `site/confidentialite/index.html` — page provisoire, **à remplacer**
 - `site/diagnostic/index.html` — application « Votre patrimoine : les leviers que
   vous n'utilisez pas encore » : diagnostic interactif en six piliers (radar +
