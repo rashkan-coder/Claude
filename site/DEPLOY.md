@@ -103,6 +103,10 @@ Cloudflare a fusionné Pages dans Workers : ce dépôt se déploie comme un
 - `site/simulateur-investissement/index.html` — simulateur d’investissement (capital de départ,
   versement mensuel, rendement, frais annuels en %, durée) : total versé, gains, capital final,
   coût des frais et courbe SVG. Calcul 100&nbsp;% navigateur, aucune donnée envoyée.
+- `site/plan-investissement/index.html` — plan d’investissement interactif (poches, supports, frais, enveloppes
+  PEA / assurance vie, projection), en `noindex`. Calcul 100&nbsp;% navigateur, réglages gardés en localStorage,
+  aucune donnée envoyée. Prénom affiché en option via le lien : `/plan-investissement/#Prénom`.
+  Dépôt public : ne jamais y écrire de nom de client.
 - `site/favicon.svg`
 
 Les landing pages (`/`, `/obo/`, `/transmission/`, `/fiscalite-immobiliere/`, `/credit-immobilier/`, `/sci-familiale/`, `/clauses-beneficiaires/`, `/indicateurs-dirigeant/`, `/ifi/`, `/immobilier-entrepreneurs/` et `/cession-fonds-de-commerce/`) partagent le même Worker, la même KV
