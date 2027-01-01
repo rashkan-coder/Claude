@@ -54,15 +54,15 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th{background:var(--v);color:#fff;font-weight:600;font-size:13px;line-height:1.25;padding:10px 8px;text-align:right;vertical-align:middle}
 td{padding:6px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-#al .p td{background:#EDE5F3;color:var(--v);font-weight:700;height:48px}
+#al .p td{background:#EDE5F3;color:var(--v);font-weight:700;height:60px;border-bottom:2px solid var(--v)}#al .p b{display:block;font:700 21px/1.15 "Playfair Display",Georgia,serif}#al .p small{font-size:13px;font-weight:500;color:var(--ink)}
+#al .sp td{height:28px;border:0;padding:0}#al .ad td{height:60px;border:0;text-align:left}
 #al .tot td{background:var(--v);color:#fff;font-weight:700;height:52px}#al .tot.ko td{background:var(--red)}
 #al input,#al select{font-size:15px}
 #al .nm{width:100%;height:28px;border:0;border-bottom:1px solid transparent;background:transparent;font:500 14px Montserrat,sans-serif;color:var(--ink);padding:0;text-overflow:ellipsis}
 #al tr:not(.p) .nm{display:block}#al .is{height:20px;font-size:13px;color:#655c6e}#al .nm:hover,#al .nm:focus{border-color:var(--v3)}
-#al .p .nm{font-weight:700;color:var(--v);font-size:14px;width:auto;flex:1}
-#al td:first-child{width:285px}#al .wi{min-width:86px}#al td{padding-inline:5px}#al .p .nm{letter-spacing:-.01em}#al .box input{padding-left:4px;padding-right:25px}#al td:last-child{padding:0}
-.pn{display:flex;gap:8px;align-items:center}
-.x,.add{min-height:36px;padding:0 10px}.add{font-size:18px}.x{border-color:transparent;font-size:18px;color:#655c6e}
+#al th:nth-child(2),#al td:nth-child(2){text-align:left}#al .th{display:flex;align-items:center;gap:7px}#al .th i{flex:none;width:12px;height:12px;background:var(--c)}#al .th .nm{font-size:13px}
+#al td:first-child{min-width:272px}#al td.t2{min-width:236px}#al .wi{min-width:80px}#al td{padding-inline:4px}#al th{padding-inline:4px;font-size:12.5px}#al td .x{padding:0 8px}#al .box input{padding-left:2px;padding-right:24px}#al td:last-child{padding:0}
+.x{min-height:36px;padding:0 10px;border-color:transparent;font-size:18px;color:#655c6e}
 #env{background:var(--lav)}#env table{background:#fff}#env td{height:56px}#env td:first-child{font-weight:700;color:var(--v)}#env td .box{width:100px;margin-left:auto}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;max-width:620px;margin:0 0 20px}
 .two label{font-size:14px;font-weight:500}
@@ -72,7 +72,7 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;font-weight:600;co
 #al thead{display:none}#al tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
 #al td{border:0;padding:0;text-align:left;height:auto!important}#al td:first-child{grid-column:1/-1;width:auto}
 #al td[data-l]::before{content:attr(data-l);display:block;font-size:13px;line-height:1.3;opacity:.8;font-weight:500;white-space:normal}
-#al .p{background:#EDE5F3;padding:12px}#al .tot{background:var(--v);padding:12px}#al .tot.ko{background:var(--red)}#al .wi{min-width:0}#al .e{display:none}#al tr{position:relative}#al td:first-child{padding-right:44px}#al td:last-child:not([data-l]){position:absolute;top:8px;right:0}#al .p td:last-child{top:12px;right:6px}.x{min-width:44px;min-height:44px}.add{min-height:44px;min-width:44px}#al .p td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(11)){display:none}}
+#al .p{background:#EDE5F3;padding:12px}#al .tot{background:var(--v);padding:12px}#al .tot.ko{background:var(--red)}#al .wi{min-width:0}#al .e{display:none}#al tr{position:relative}#al td:first-child{padding-right:44px}#al td:last-child:not([data-l]){position:absolute;top:8px;right:0}#al .p td:last-child{top:12px;right:6px}.x{min-width:44px;min-height:44px}#al .sp{display:none}#al .p td{border:0}#al .ad td:last-child:not([data-l]){position:static;padding:0}#al .ad button{width:100%}#al tr.ad{border:0;padding:12px 0 28px}#al td:first-child{min-width:0}#al td.t2{grid-column:1/-1;width:auto;min-width:0}#al .th .nm{height:44px;font-size:15px}#al .p td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(11),:nth-child(12)){display:none}}
 @media(max-width:600px){.band{padding-inline:16px}#pj table,#env table{font-size:13px}#pj td,#pj th{padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -90,9 +90,10 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;font-weight:600;co
 </div></div></div></header>
 
 <section class="band"><div class="w">
-<div class="head"><h2>Les poches et leurs supports</h2><button type="button" id="addp">Ajouter une poche</button></div>
+<div class="head"><h2>Vos supports par enveloppe</h2></div>
 <div class="mix" id="mix"></div><ul class="leg" id="leg"></ul>
-<div class="scroll"><table id="al"><thead><tr><th>Poche et supports<th>Enveloppe<th>Proportion<th>Montant<th>Rendement historique 10 ans<th>Rendement attendu<th>Frais du produit<th>Frais de l'enveloppe<th>Frais totaux<th>Rendement net<th>Frais par an<th><span aria-hidden="true"></span></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="al"><thead><tr><th>Support<th>Thématique<th>Proportion<th>Montant<th>Rendement historique 10 ans<th>Rendement attendu<th>Frais du produit<th>Frais de l'enveloppe<th>Frais totaux<th>Rendement net<th>Frais par an<th><span aria-hidden="true"></span></tr></thead><tbody></tbody></table></div>
+<datalist id="ths"></datalist>
 </div></section>
 
 <section class="band" id="env"><div class="w">
@@ -110,17 +111,22 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;font-weight:600;co
 
 <script>
 {
-const $=i=>document.getElementById(i),KEY='plan-investissement-v1';
-const it=(n,isin,env,w,h,fee)=>({n,isin,env,w,h,fee});
-const INIT={cap:70000,dur:20,vp:125,va:0,dec:25,ini:22000,mois:9,ef:{PEA:0,AV:.5},eo:{PEA:'1 €',AV:'0,06 %'},po:[
-{n:'Actions monde',s:[it('iShares MSCI World Swap PEA','IE0002XZSHO1','PEA',20,12.14,.2),it('Amundi MSCI World Swap (CW8)','LU1681043599','AV',20,12.14,.38)]},
-{n:'Pays émergents',s:[it('Amundi PEA Émergents','FR0013412020','PEA',10,8.1,.3)]},
-{n:'Infrastructures énergétiques',s:[it('Amundi STOXX Europe 600 Utilities','LU1834988864','PEA',10,12.4,.3),it('BGF Sustainable Energy A2','LU0171289902','AV',10,11.8,1.97)]},
-{n:'Énergie',s:[it('Amundi S&P World Energy Screened','IE000J0LN0R5','AV',15,8.57,.18)]},
-{n:'Dividendes européens',s:[it('SPDR S&P Euro Dividend Aristocrats','IE00B5M1WJ87','PEA',10,6.67,.3)]},
-{n:'Or',s:[it('Amundi Physical Gold ETC','FR0013416716','AV',5,12.2,.12)]}]};
+const $=i=>document.getElementById(i),KEY='plan-investissement-v2',OLD='plan-investissement-v1';
+const it=(n,isin,env,th,w,h,fee)=>({n,isin,env,th,w,h,fee});
+const INIT={cap:70000,dur:20,vp:125,va:0,dec:25,ini:22000,mois:9,ef:{PEA:0,AV:.5},eo:{PEA:'1 €',AV:'0,06 %'},su:[
+it('iShares MSCI World Swap PEA','IE0002XZSHO1','PEA','Actions monde',20,12.14,.2),
+it('Amundi PEA Émergents','FR0013412020','PEA','Pays émergents',10,8.1,.3),
+it('Amundi STOXX Europe 600 Utilities','LU1834988864','PEA','Infrastructures énergétiques',10,12.4,.3),
+it('SPDR S&P Euro Dividend Aristocrats','IE00B5M1WJ87','PEA','Dividendes européens',10,6.67,.3),
+it('Amundi MSCI World Swap (CW8)','LU1681043599','AV','Actions monde',20,12.14,.38),
+it('BGF Sustainable Energy A2','LU0171289902','AV','Infrastructures énergétiques',10,11.8,1.97),
+it('Amundi S&P World Energy Screened','IE000J0LN0R5','AV','Énergie',15,8.57,.18),
+it('Amundi Physical Gold ETC','FR0013416716','AV','Or',5,12.2,.12)]};
 const COL=['#43135A','#8B49C5','#0F6B63','#F7E43A','#C9A6E8','#A8850F','#69208C','#7FB5AF','#25212A'];
-const EN={PEA:'Trade Republic',AV:'Linxea Spirit 2'};
+const EN={PEA:'Trade Republic',AV:'Linxea Spirit 2'},NOM={PEA:'PEA',AV:'Assurance vie'};
+const thn=s=>(s.th||'').trim()||'Sans thématique';
+// thématiques dans l'ordre d'affichage : PEA puis assurance vie
+const themes=()=>[...new Set(['PEA','AV'].flatMap(e=>S.su.filter(s=>s.env===e)).map(thn))];
 const copy=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=(v,d)=>((+v||0)+(v<0?-1e-9:1e-9)).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0]/g,'\u00a0').replace(/^-(0(,0+)?)$/,'$1');
@@ -141,10 +147,11 @@ function build(){
  CTL.forEach(([k])=>{$(k).value=raw(S[k]);$('r-'+k).value=S[k]});
  $('ini').value=raw(S.ini);$('mois').value=raw(S.mois);
  const o=(id,l)=>`<td data-l="${l}" id="${id}"></td>`;
- $('al').tBodies[0].innerHTML=S.po.map((p,i)=>`<tr class="p"><td><span class="pn"><input class="nm" id="p${i}-n" value="${esc(p.n)}" aria-label="Nom de la poche"><button type="button" class="add" data-add="${i}" aria-label="Ajouter un support dans ${esc(p.n)}" title="Ajouter un support">+</button></span></td><td class="e"></td>${o(`p${i}-w`,'Proportion')}${o(`p${i}-m`,'Montant')}${o(`p${i}-h`,'Historique')}${o(`p${i}-a`,'Attendu')}${o(`p${i}-f`,'Frais produit')}${o(`p${i}-e`,'Frais enveloppe')}${o(`p${i}-t`,'Frais totaux')}${o(`p${i}-r`,'Rendement net')}${o(`p${i}-c`,'Frais par an')}<td><button type="button" class="x" data-delp="${i}" aria-label="Supprimer la poche ${esc(p.n)}">×</button></td></tr>`+
- p.s.map((s,j)=>{const d=`s${i}-${j}`;return `<tr><td><input class="nm" id="${d}-n" value="${esc(s.n)}" placeholder="Nom du support" aria-label="Nom du support"><input class="nm is" id="${d}-isin" value="${esc(s.isin)}" placeholder="ISIN" aria-label="ISIN"></td><td class="wi" data-l="Enveloppe"><select id="${d}-env" aria-label="Enveloppe"><option${s.env==='PEA'?' selected':''}>PEA</option><option${s.env==='AV'?' selected':''}>AV</option></select></td><td class="wi" data-l="Proportion">${box(d+'-w',s.w,'Proportion')}</td>${o(d+'-om','Montant')}<td class="wi" data-l="Historique">${box(d+'-h',s.h,'Rendement historique 10 ans')}</td>${o(d+'-oa','Attendu')}<td class="wi" data-l="Frais produit">${box(d+'-fee',s.fee,'Frais du produit')}</td>${o(d+'-oe','Frais enveloppe')}${o(d+'-ot','Frais totaux')}${o(d+'-or','Rendement net')}${o(d+'-oc','Frais par an')}<td><button type="button" class="x" data-del="${i}-${j}" aria-label="Supprimer ${esc(s.n||'ce support')}">×</button></td></tr>`}).join('')).join('')+
+ $('al').tBodies[0].innerHTML=['PEA','AV'].map(e=>`<tr class="p"><td><b>${NOM[e]}</b><small>${EN[e]}</small></td><td class="e"></td>${o(`p${e}-w`,'Proportion')}${o(`p${e}-m`,'Montant')}${o(`p${e}-h`,'Historique')}${o(`p${e}-a`,'Attendu')}${o(`p${e}-f`,'Frais produit')}${o(`p${e}-e`,'Frais enveloppe')}${o(`p${e}-t`,'Frais totaux')}${o(`p${e}-r`,'Rendement net')}${o(`p${e}-c`,'Frais par an')}<td></td></tr>`+
+ S.su.map((s,i)=>{if(s.env!==e)return '';const d='s'+i;return `<tr><td><input class="nm" id="${d}-n" value="${esc(s.n)}" placeholder="Nom du support" aria-label="Nom du support"><input class="nm is" id="${d}-isin" value="${esc(s.isin)}" placeholder="ISIN" aria-label="ISIN"></td><td class="t2" data-l="Thématique"><span class="th"><i id="${d}-k"></i><input class="nm" id="${d}-th" list="ths" value="${esc(s.th)}" placeholder="Thématique" aria-label="Thématique"></span></td><td class="wi" data-l="Proportion">${box(d+'-w',s.w,'Proportion')}</td>${o(d+'-om','Montant')}<td class="wi" data-l="Historique">${box(d+'-h',s.h,'Rendement historique 10 ans')}</td>${o(d+'-oa','Attendu')}<td class="wi" data-l="Frais produit">${box(d+'-fee',s.fee,'Frais du produit')}</td>${o(d+'-oe','Frais enveloppe')}${o(d+'-ot','Frais totaux')}${o(d+'-or','Rendement net')}${o(d+'-oc','Frais par an')}<td><button type="button" class="x" data-del="${i}" aria-label="Supprimer ${esc(s.n||'ce support')}" title="Supprimer ce support">×</button></td></tr>`}).join('')+
+ `<tr class="ad"><td colspan="12"><button type="button" data-add="${e}">+ Ajouter un support ${e==='AV'?"dans l'assurance vie":'dans le PEA'}</button></td></tr><tr class="sp"><td colspan="12"></td></tr>`).join('')+
  `<tr class="tot" id="tot"><td id="t-n"></td><td class="e"></td>${o('t-w','Proportion')}${o('t-m','Montant')}${o('t-h','Historique')}${o('t-a','Attendu')}${o('t-f','Frais produit')}${o('t-e','Frais enveloppe')}${o('t-t','Frais totaux')}${o('t-r','Rendement net')}${o('t-c','Frais par an')}<td class="e"></td></tr>`;
- $('et').innerHTML=['PEA','AV'].map(e=>`<tr><td>${e==='AV'?'Assurance vie':e}<br><span style="font-weight:500;color:var(--ink)">${EN[e]}</span></td><td id="e${e}-w"></td><td id="e${e}-m"></td><td>${box('ef-'+e,S.ef[e],'Frais annuels '+e)}</td><td><span class="box"><input id="eo-${e}" value="${esc(S.eo[e])}" aria-label="Frais par ordre ${e}"></span></td><td id="e${e}-t"></td><td id="e${e}-r"></td><td id="e${e}-i"></td><td id="e${e}-p"></td><td id="e${e}-c" style="font-weight:700;color:var(--v)"></td></tr>`).join('');
+ $('et').innerHTML=['PEA','AV'].map(e=>`<tr><td>${NOM[e]}<br><span style="font-weight:500;color:var(--ink)">${EN[e]}</span></td><td id="e${e}-w"></td><td id="e${e}-m"></td><td>${box('ef-'+e,S.ef[e],'Frais annuels '+e)}</td><td><span class="box"><input id="eo-${e}" value="${esc(S.eo[e])}" aria-label="Frais par ordre ${e}"></span></td><td id="e${e}-t"></td><td id="e${e}-r"></td><td id="e${e}-i"></td><td id="e${e}-p"></td><td id="e${e}-c" style="font-weight:700;color:var(--v)"></td></tr>`).join('');
  calc();
 }
 // moyennes pondérées en points de %
@@ -159,14 +166,15 @@ function project(pea,av){
 let rows=[];
 const read=i=>{const r=rows[i];if(r)$('rd').innerHTML=`<span>${r.y?'Année '+r.y:'Départ'} : ${eur(r.P+r.A)}</span><b style="--c:#B98AE6">Versé ${eur(r.V)}</b><b style="--c:var(--y)">Gains ${eur(r.P+r.A-r.V)}</b>`};
 function calc(){
- const put=(id,v)=>{$(id).textContent=v},all=S.po.flatMap(p=>p.s),T=agg(all);
+ const put=(id,v)=>{$(id).textContent=v},all=S.su,T=agg(all),TH=themes(),col=n=>COL[TH.indexOf(n)%COL.length];
  const line=(id,x)=>{put(id+'-w',pc(x.w,1));put(id+'-m',eur(S.cap*x.w/100));put(id+'-h',pc(x.h,1));put(id+'-a',pc(x.a,1));put(id+'-f',pc(x.f));put(id+'-e',pc(x.e));put(id+'-t',pc(x.t));put(id+'-r',pc(x.r));put(id+'-c',eur(S.cap*x.w*x.t/1e4))};
- S.po.forEach((p,i)=>{line('p'+i,agg(p.s));p.s.forEach((s,j)=>{const d=`s${i}-${j}-o`,x=agg([{...s,w:1}]);put(d+'m',eur(S.cap*s.w/100));put(d+'a',pc(x.a,1));put(d+'e',pc(x.e));put(d+'t',pc(x.t));put(d+'r',pc(x.r));put(d+'c',eur(S.cap*s.w*x.t/1e4))})});
+ S.su.forEach((s,i)=>{const d=`s${i}-o`,x=agg([{...s,w:1}]);$(`s${i}-k`).style.setProperty('--c',col(thn(s)));put(d+'m',eur(S.cap*s.w/100));put(d+'a',pc(x.a,1));put(d+'e',pc(x.e));put(d+'t',pc(x.t));put(d+'r',pc(x.r));put(d+'c',eur(S.cap*s.w*x.t/1e4))});
  line('t',T);
  const gap=Math.round((100-T.w)*100)/100,g=String(Math.abs(gap)).replace('.',',')+'\u00a0%';
  put('t-n',gap===0?'Total':gap>0?`Total, il reste ${g} à répartir`:`Total, ${g} en trop`);$('tot').classList.toggle('ko',gap!==0);
  $('warn').hidden=gap===0;$('warn').firstElementChild.textContent=gap>0?`Il reste ${g} à répartir.`:`L'allocation dépasse 100 % de ${g}.`;$('norm').hidden=!T.w;
  const E={PEA:agg(all.filter(s=>s.env==='PEA')),AV:agg(all.filter(s=>s.env==='AV'))};
+ line('pPEA',E.PEA);line('pAV',E.AV);
  rows=project(E.PEA,E.AV);const z=rows[rows.length-1],C=z.P+z.A,an=S.dur>1?' ans':' an';
  put('cap-l','Capital dans '+S.dur+an);put('cap-v',eur(C));put('eh','Dans '+S.dur+an);
  $('kpi').innerHTML=[['Total versé',eur(z.V)],['Gains',eur(C-z.V)],['Rendement attendu',pc(T.a)],['Frais totaux par an',pc(T.t)],['Rendement net',pc(T.r)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -174,8 +182,10 @@ function calc(){
  const mx=Math.max(1,...rows.map(r=>Math.max(r.V,r.P+r.A)));
  $('ch').innerHTML=rows.map((r,i)=>{const c=r.P+r.A,b=Math.min(r.V,c);return `<div class="bar" tabindex="0" data-i="${i}" role="img" aria-label="Année ${r.y} : ${eur(c)}"><i class="a" style="height:${b/mx*100}%"></i><i class="g" style="height:${(c-b)/mx*100}%"></i></div>`}).join('');
  const st=S.dur>20?5:S.dur>10?2:1;$('ax').innerHTML=rows.map(r=>`<span>${r.y%st?'':r.y||'0'}</span>`).join('');read(rows.length-1);
- $('mix').innerHTML=S.po.map((p,i)=>`<i style="width:${agg(p.s).w/Math.max(100,T.w)*100}%;background:${COL[i%COL.length]}"></i>`).join('');
- $('leg').innerHTML=S.po.map((p,i)=>`<li style="--c:${COL[i%COL.length]}">${esc(p.n||'Sans nom')} <b>${pc(agg(p.s).w,0)}</b></li>`).join('');
+ const part=TH.map(n=>[n,agg(all.filter(s=>thn(s)===n)).w]);
+ $('mix').innerHTML=part.map(([n,w])=>`<i style="width:${w/Math.max(100,T.w)*100}%;background:${col(n)}"></i>`).join('');
+ $('leg').innerHTML=part.map(([n,w])=>`<li style="--c:${col(n)}">${esc(n)} <b>${pc(w,0)}</b></li>`).join('');
+ $('ths').innerHTML=TH.filter(n=>n!=='Sans thématique').map(n=>`<option value="${esc(n)}">`).join('');
  $('pt').innerHTML=rows.map(r=>`<tr><td>${r.y}</td><td>${eur(r.V)}</td><td>${eur(r.P)}</td><td>${eur(r.A)}</td><td>${eur(r.P+r.A)}</td><td>${eur(r.P+r.A-r.V)}</td><td>${r.y?eur(r.F):''}</td></tr>`).join('');
  save();
 }
@@ -184,33 +194,32 @@ document.addEventListener('input',e=>{
  if(m=id.match(/^r-(\w+)$/)){S[m[1]]=+t.value;$(m[1]).value=raw(t.value)}
  else if(['cap','dur','vp','va','dec'].includes(id)){S[id]=clamp(id,parse(t.value));$('r-'+id).value=S[id]}
  else if(id==='ini'||id==='mois')S[id]=clamp(id,parse(t.value));
- else if(m=id.match(/^p(\d+)-n$/))S.po[m[1]].n=t.value;
- else if(m=id.match(/^s(\d+)-(\d+)-(n|isin|env|w|h|fee)$/))S.po[m[1]].s[m[2]][m[3]]=LIM[m[3]]?clamp(m[3],parse(t.value)):t.value;
+ else if(m=id.match(/^s(\d+)-(n|isin|th|w|h|fee)$/))S.su[m[1]][m[2]]=LIM[m[2]]?clamp(m[2],parse(t.value)):t.value;
  else if(m=id.match(/^ef-(\w+)$/))S.ef[m[1]]=clamp('fee',parse(t.value));
  else if(m=id.match(/^eo-(\w+)$/))S.eo[m[1]]=t.value;
  else return;
  calc()});
 // à la sortie du champ, afficher la valeur réellement retenue
-document.addEventListener('change',e=>{const t=e.target,m=t.id.match(/^s(\d+)-(\d+)-(w|h|fee)$/),f=t.id.match(/^ef-(\w+)$/);
- if(m)t.value=raw(S.po[m[1]].s[m[2]][m[3]]);else if(f)t.value=raw(S.ef[f[1]]);else if(LIM[t.id])t.value=raw(S[t.id])});
-document.addEventListener('focusin',e=>{const t=e.target;if(t.matches('.box input'))t.select();if(t.dataset.i)read(t.dataset.i)});
+document.addEventListener('change',e=>{const t=e.target,m=t.id.match(/^s(\d+)-(w|h|fee)$/),f=t.id.match(/^ef-(\w+)$/);
+ if(m)t.value=raw(S.su[m[1]][m[2]]);else if(f)t.value=raw(S.ef[f[1]]);else if(LIM[t.id])t.value=raw(S[t.id])});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches('.box input,.th input'))t.select();if(t.dataset.i)read(t.dataset.i)});
 $('ch').addEventListener('pointerover',e=>{const b=e.target.closest('.bar');if(b)read(b.dataset.i)});
 $('ch').addEventListener('pointerleave',()=>read(rows.length-1));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='undo'){S=hist.pop()||S;b.disabled=!hist.length;build();return}
  if(b.id==='reset'){keep();S=copy(INIT)}
- else if(b.id==='norm'){keep();const w=agg(S.po.flatMap(p=>p.s)).w;S.po.forEach(p=>p.s.forEach(s=>s.w=s.w/w*100))}
- else if(b.id==='addp'){keep();S.po.push({n:'Nouvelle poche',s:[it('','','AV',0,0,0)]})}
- else if(d.add){keep();S.po[d.add].s.push(it('','','PEA',0,0,0))}
- else if(d.delp){keep();S.po.splice(d.delp,1)}
- else if(d.del){keep();const[i,j]=d.del.split('-');S.po[i].s.splice(j,1)}
+ else if(b.id==='norm'){keep();const w=agg(S.su).w;S.su.forEach(s=>s.w=s.w/w*100)}
+ else if(d.add){keep();S.su.push(it('','',d.add,'',0,0,0))}
+ else if(d.del){keep();S.su.splice(d.del,1)}
  else return;
  build();
- if(b.id==='addp')$(`p${S.po.length-1}-n`).focus();if(d.add)$(`s${d.add}-${S.po[d.add].s.length-1}-n`).focus()});
+ if(d.add)$(`s${S.su.length-1}-n`).focus()});
 // prénom facultatif dans le lien : /plan-investissement/#Prénom
 const nom=()=>{let p='';try{p=decodeURIComponent(location.hash.slice(1))}catch(e){}$('h').textContent=/^[\p{L}][\p{L} '-]{0,30}$/u.test(p)?p+", ton plan d'investissement":"Votre plan d'investissement"};nom();addEventListener('hashchange',nom);
-const ok=s=>s&&Array.isArray(s.po)&&s.ef&&s.eo&&s.po.every(p=>Array.isArray(p.s));
-const start=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const ok=s=>s&&Array.isArray(s.su)&&s.ef&&s.eo;
+// réglages enregistrés avec l'ancienne présentation : la poche devient la thématique
+const conv=s=>{if(!s||!Array.isArray(s.po)||!s.po.every(p=>Array.isArray(p.s)))return null;const{po,...x}=s;return{...x,su:po.flatMap(p=>p.s.map(l=>({...l,th:p.n})))}};
+const start=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))||conv(JSON.parse(localStorage.getItem(OLD)))}catch(e){}
  if(ok(s))S={...copy(INIT),...s};build()};
 start();
 }
