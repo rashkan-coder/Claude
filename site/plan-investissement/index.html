@@ -106,21 +106,21 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;font-weight:600;co
 <div class="head"><h2>La projection année par année</h2></div>
 <div class="scroll"><table><thead><tr><th>Année<th>Total versé<th>PEA<th>Assurance vie<th>Capital<th>Gains<th>Frais de l'année</tr></thead><tbody id="pt"></tbody></table></div>
 <details><summary>Sources des rendements historiques</summary><ul>
-<li>MSCI World net en €, au 30/11/2026 : MSCI</li><li>MSCI Emerging Markets net en €, au 30/11/2026 : MSCI</li><li>STOXX Europe 600 Utilities en €, à fin novembre 2026 : Curvo</li><li>BGF Sustainable Energy en €, années 2016 à 2025 : BlackRock, frais du fonds réintégrés</li><li>MSCI World Energy net, au 30/11/2026 : MSCI, 8,84 % en dollars converti en euros</li><li>S&amp;P Euro High Yield Dividend Aristocrats en €, au 30/09/2026 : State Street</li><li>Or en €, à fin octobre 2026 : Curvo</li></ul></details>
+<li>MSCI World net en €, au 30/11/2026 : MSCI</li><li>MSCI Emerging Markets net en €, au 30/11/2026 : MSCI</li><li>STOXX Europe 600 Utilities en €, à fin novembre 2026 : Curvo</li><li>Amundi MSCI New Energy en €, années 2017 à 2026 : Amundi (indice suivi, hors frais)</li><li>MSCI World Energy net, au 30/11/2026 : MSCI, 8,84 % en dollars converti en euros</li><li>S&amp;P Euro High Yield Dividend Aristocrats en €, au 30/09/2026 : State Street</li><li>Or en €, à fin octobre 2026 : Curvo</li></ul></details>
 </div></section>
 
 <script>
 {
-const $=i=>document.getElementById(i),KEY='plan-investissement-v2',OLD='plan-investissement-v1';
+const $=i=>document.getElementById(i),KEY='plan-investissement-v3' /* changer de clé à chaque nouveau plan : les anciens réglages enregistrés sont ignorés */;
 const it=(n,isin,env,th,w,h,fee)=>({n,isin,env,th,w,h,fee});
 const INIT={cap:70000,dur:20,vp:125,va:0,dec:25,ini:22000,mois:9,ef:{PEA:0,AV:.5},eo:{PEA:'1 €',AV:'0,06 %'},su:[
 it('iShares MSCI World Swap PEA','IE0002XZSHO1','PEA','Actions monde',20,12.14,.2),
 it('Amundi PEA Émergents','FR0013412020','PEA','Pays émergents',10,8.1,.3),
 it('Amundi STOXX Europe 600 Utilities','LU1834988864','PEA','Infrastructures énergétiques',10,12.4,.3),
 it('SPDR S&P Euro Dividend Aristocrats','IE00B5M1WJ87','PEA','Dividendes européens',10,6.67,.3),
-it('Amundi MSCI World Swap (CW8)','LU1681043599','AV','Actions monde',20,12.14,.38),
-it('BGF Sustainable Energy A2','LU0171289902','AV','Infrastructures énergétiques',10,11.8,1.97),
-it('Amundi S&P World Energy Screened','IE000J0LN0R5','AV','Énergie',15,8.57,.18),
+it('Amundi MSCI World Swap (CW8)','LU1681043599','AV','Actions monde',25,12.14,.38),
+it('Amundi MSCI New Energy','FR0010524777','AV','Infrastructures énergétiques',10,8.9,.6),
+it('Amundi S&P World Energy Screened','IE000J0LN0R5','AV','Énergie',10,8.57,.18),
 it('Amundi Physical Gold ETC','FR0013416716','AV','Or',5,12.2,.12)]};
 const COL=['#43135A','#8B49C5','#0F6B63','#F7E43A','#C9A6E8','#A8850F','#69208C','#7FB5AF','#25212A'];
 const EN={PEA:'Trade Republic',AV:'Linxea Spirit 2'},NOM={PEA:'PEA',AV:'Assurance vie'};
@@ -217,9 +217,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // prénom facultatif dans le lien : /plan-investissement/#Prénom
 const nom=()=>{let p='';try{p=decodeURIComponent(location.hash.slice(1))}catch(e){}$('h').textContent=/^[\p{L}][\p{L} '-]{0,30}$/u.test(p)?p+", ton plan d'investissement":"Votre plan d'investissement"};nom();addEventListener('hashchange',nom);
 const ok=s=>s&&Array.isArray(s.su)&&s.ef&&s.eo;
-// réglages enregistrés avec l'ancienne présentation : la poche devient la thématique
-const conv=s=>{if(!s||!Array.isArray(s.po)||!s.po.every(p=>Array.isArray(p.s)))return null;const{po,...x}=s;return{...x,su:po.flatMap(p=>p.s.map(l=>({...l,th:p.n})))}};
-const start=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))||conv(JSON.parse(localStorage.getItem(OLD)))}catch(e){}
+const start=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(ok(s))S={...copy(INIT),...s};build()};
 start();
 }
